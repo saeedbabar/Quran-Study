@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quran &amp; Sunnah Study Library — Master Index</title>
+  <link rel="stylesheet" href="quran-study.css" />
+  <style>
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .nav-card {
+      background: var(--card-bg, #fdfbf7);
+      border: 1px solid var(--border-color, #d8cfc0);
+      border-left: 5px solid var(--primary-green, #1e5631);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 86, 49, 0.08);
+    }
+    .nav-card.upcoming {
+      border-left-color: #b8a994;
+      opacity: 0.78;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+    .status-complete {
+      background: #e3f1e8;
+      color: #1e5631;
+    }
+    .status-upcoming {
+      background: #efe9de;
+      color: #6b5e4c;
+    }
+    .nav-card h3 {
+      margin: 0.2rem 0 0.5rem 0;
+      color: #1e5631;
+      font-size: 1.15rem;
+    }
+    .nav-card p {
+      margin: 0 0 1rem 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .open-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #1e5631;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      text-align: center;
+      width: fit-content;
+    }
+    .open-btn:hover {
+      background: #164024;
+    }
+    .upcoming-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #6b5e4c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Personal Study Archive • Aligned with Irfan-ul-Quran</div>
+      <h1>Quran &amp; Sunnah Study Library</h1>
+      <p class="subtitle">Master Index of Quarter-Siparah Milestones, Ruku Reflections &amp; Personal Takeaways</p>
+      <div class="meta-bar">
+        <span><strong>Current Progress:</strong> Siparah 1 — Half Siparah (Nisf) Complete</span>
+        <span><strong>Completed Rukus:</strong> Al-Fatihah + Al-Baqarah Rukus 1–9 (Ayat 1–82)</span>
+        <span><strong>Stylesheet:</strong> <code>quran-study.css</code></span>
+      </div>
+    </header>
+
+    <section class="arc-card">
+      <h2>How to Use This Study Index</h2>
+      <p>
+        Keep <code>index.html</code> inside your <code>Quran Study</code> folder alongside <code>quran-study.css</code> and all quarter-Siparah HTML files. Whenever you finish a new quarter-Siparah or complete a Surah, we will update this master table of contents so you can navigate your entire study archive with one click on your computer, tablet, or phone.
+      </p>
+    </section>
+
+    <h2>Siparah 1 (Juz' 1) — Surah Al-Fatihah &amp; Surah Al-Baqarah</h2>
+
+    <div class="nav-grid">
+      <!-- Q1 -->
+      <div class="nav-card">
+        <div>
+          <span class="status-pill status-complete">Completed</span>
+          <h3>First Quarter (Rub')</h3>
+          <p><strong>Surah Al-Fatihah &amp; Al-Baqarah Rukus 1–5 (Ayat 1–46)</strong><br />
+          Guidance for the <em>Muttaqin</em>, exposure of hypocrisy, universal call to <em>Tawhid</em>, Prophet Adam (AS) as <em>Khalifah</em>, and the opening call to Bani Isra'il.</p>
+        </div>
+        <a class="open-btn" href="Quran_Study_Log_Siparah1_Q1.html">Open First Quarter Notes &rarr;</a>
+      </div>
+
+      <!-- Q2 -->
+      <div class="nav-card">
+        <div>
+          <span class="status-pill status-complete">Completed</span>
+          <h3>Second Quarter / Half Siparah (Nisf)</h3>
+          <p><strong>Surah Al-Baqarah Rukus 6–9 (Ayat 47–82)</strong><br />
+          The Divine Audit of historical favors, twelve desert springs, the story of the Cow (<em>Al-Baqarah</em>), resurrection of the murdered man, and objective justice.</p>
+        </div>
+        <a class="open-btn" href="Quran_Study_Log_Siparah1_Q2.html">Open Second Quarter Notes &rarr;</a>
+      </div>
+
+      <!-- Q3 -->
+      <div class="nav-card upcoming">
+        <div>
+          <span class="status-pill status-upcoming">Next Milestone</span>
+          <h3>Three-Quarter Siparah (Thalathat Arba')</h3>
+          <p><strong>Surah Al-Baqarah starting at Ruku 10 (Ayah 83)</strong><br />
+          Social ethics of the covenant, rejection of selective scripture, and deeper lessons from Bani Isra'il.</p>
+        </div>
+        <span class="upcoming-label">In Progress — Starting Tomorrow</span>
+      </div>
+
+      <!-- Q4 -->
+      <div class="nav-card upcoming">
+        <div>
+          <span class="status-pill status-upcoming">Upcoming</span>
+          <h3>Full Siparah 1 Complete (Juz' 1)</h3>
+          <p><strong>Surah Al-Baqarah through end of Siparah 1 (Ayah 141)</strong><br />
+          Prophet Ibrahim (AS), building of the Ka'bah, and the legacy of the Ummah.</p>
+        </div>
+        <span class="upcoming-label">Upcoming Milestone</span>
+      </div>
+    </div>
+
+    <footer>
+      <p><strong>Quran &amp; Sunnah Study Library — Master Index</strong></p>
+      <p>All files are designed for offline reading across desktop, tablet, and mobile browsers.</p>
+    </footer>
+  </div>
+</body>
+</html>
