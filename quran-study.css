@@ -34,6 +34,115 @@ body {
   margin: 0 auto;
 }
 
+/* Top Archive Navigation Bar */
+.archive-nav {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.archive-nav .home-link {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--connection-bg);
+  transition: background 0.2s;
+}
+
+.archive-nav .home-link:hover {
+  background: #d8e8df;
+}
+
+.archive-nav .nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.archive-nav .nav-pills a {
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.archive-nav .nav-pills a:hover {
+  background: var(--bg);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+.archive-nav .nav-pills a.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.archive-nav .nav-pills a.summary-pill {
+  border-color: #ead8b1;
+  background: var(--accent-bg);
+  color: #7c5812;
+}
+
+.archive-nav .nav-pills a.summary-pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Bottom Next/Prev Quarter Pager */
+.quarter-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.quarter-pager a {
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--connection-bg);
+  transition: background 0.2s;
+}
+
+.quarter-pager a:hover {
+  background: #d8e8df;
+}
+
+.quarter-pager a.pager-home {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
 /* Header Banner */
 header {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
@@ -299,9 +408,12 @@ footer {
   header { padding: 22px 18px; }
   header h1 { font-size: 1.4rem; }
   .ruku-card { padding: 18px 16px; }
+  .archive-nav, .quarter-pager { flex-direction: column; align-items: stretch; text-align: center; }
+  .archive-nav .nav-pills { justify-content: center; }
 }
 
 @media print {
   body { background: #ffffff; padding: 0; }
   .ruku-card, .overview-card, .toc { box-shadow: none; break-inside: avoid; }
+  .archive-nav, .quarter-pager { display: none; }
 }
