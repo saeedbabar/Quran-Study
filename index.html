@@ -3,126 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quran &amp; Sunnah Study Archive &mdash; Master Index</title>
+  <title>Quran &amp; Sunnah Study Archive — Master Index</title>
   <link rel="stylesheet" href="quran-study.css" />
   <style>
     .archive-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
+      gap: 18px;
+      margin-top: 16px;
+      margin-bottom: 28px;
     }
     .milestone-card {
-      background: #ffffff;
-      border: 1px solid #d6cbb8;
-      border-left: 5px solid #1b5e20;
-      border-radius: 10px;
-      padding: 1.35rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .milestone-card.upcoming {
-      border-left-color: #9e9689;
-      opacity: 0.72;
+    .milestone-card.summary-highlight {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-bg);
     }
-    .milestone-status {
+    .status-pill {
       display: inline-block;
       font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.6rem;
-      background: #e8f5e9;
-      color: #1b5e20;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
       width: fit-content;
     }
-    .milestone-card.upcoming .milestone-status {
-      background: #f0ebe1;
-      color: #6d6559;
+    .status-completed {
+      background: var(--connection-bg);
+      color: var(--primary);
     }
-    .milestone-link {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.55rem 1rem;
-      background: #1b5e20;
-      color: #ffffff !important;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: 600;
+    .status-summary {
+      background: #f3e8c8;
+      color: #7c5812;
+    }
+    .milestone-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .milestone-card p {
       font-size: 0.92rem;
-      text-align: center;
+      margin-bottom: 8px;
     }
-    .milestone-link:hover {
-      background: #144718;
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: var(--primary-light);
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+    .section-heading {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--connection-bg);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="page-header">
-      <div class="badge">Personal Quran &amp; Sunnah Reflection Library</div>
+
+    <!-- Header Banner -->
+    <header>
+      <span class="badge">Personal Quran &amp; Sunnah Reflection Library</span>
       <h1>Quran &amp; Sunnah Study Archive</h1>
       <p class="subtitle">Organized by Quarter-Siparah Milestones &amp; Complete Surahs &bull; Irfan-ul-Quran Edition</p>
+      <div class="meta-strip">
+        <span><strong>Current Progress:</strong> Siparah 1 Completed (4 of 4 Quarters)</span>
+        <span><strong>Total Rukus Logged:</strong> 17 Rukus</span>
+        <span><strong>Next Milestone:</strong> Siparah 2 &mdash; Quarter 1 (Sayaqool)</span>
+      </div>
     </header>
 
-    <section class="card summary-card">
+    <!-- Study Methodology -->
+    <section class="overview-card">
       <h2>Study Methodology &amp; Archive Structure</h2>
       <p>
-        This study archive preserves daily Ruku-by-Ruku reflections, thematic connections across verses, authentic Sunnah references, and personal takeaways. Study logs are compiled at every <strong>Quarter-Siparah (Rub')</strong> milestone and at the completion of each <strong>Surah</strong>.
+        This study archive preserves daily Ruku-by-Ruku reflections, thematic connections across verses, authentic Sunnah references, and personal takeaways. Study logs are compiled at every <strong>Quarter-Siparah (Rub')</strong> milestone and at the completion of each <strong>Siparah</strong> and <strong>Surah</strong>.
       </p>
     </section>
 
-    <section>
-      <h2 style="color: #1b5e20; margin-top: 1.75rem;">Siparah 1 &mdash; Alif-Lam-Meem (Surah Al-Fatihah &amp; Surah Al-Baqarah)</h2>
-      <div class="archive-grid">
-        <div class="milestone-card">
-          <div>
-            <span class="milestone-status">Completed &bull; Quarter 1 (Rub')</span>
-            <h3>First Quarter of Siparah 1</h3>
-            <p><strong>Coverage:</strong> Surah Al-Fatihah (Ayat 1&ndash;7) &amp; Surah Al-Baqarah, Rukus 1&ndash;5 (Ayat 1&ndash;46).</p>
-            <p><strong>Themes:</strong> Guidance for the Muttaqin, psychology of hypocrisy, universal call to Tawhid, Prophet Adam (AS) as Khalifah, and initial address to Bani Isra'il.</p>
-          </div>
-          <a class="milestone-link" href="Quran_Study_Log_Siparah1_Q1.html">Open First Quarter Log &rarr;</a>
-        </div>
+    <!-- Siparah 1 Section -->
+    <h2 class="section-heading">Siparah 1 &mdash; Alif-Lam-Meem (Surah Al-Fatihah &amp; Surah Al-Baqarah)</h2>
 
-        <div class="milestone-card">
-          <div>
-            <span class="milestone-status">Completed &bull; Half Siparah (Nisf)</span>
-            <h3>Second Quarter of Siparah 1</h3>
-            <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 6&ndash;9 (Ayat 47&ndash;82).</p>
-            <p><strong>Themes:</strong> Historical favors upon Bani Isra'il, the twelve springs, frivolous questioning in the story of the Cow (Al-Baqarah), resurrection of the slain man, and the objective standard of salvation.</p>
-          </div>
-          <a class="milestone-link" href="Quran_Study_Log_Siparah1_Q2.html">Open Half Siparah Log &rarr;</a>
+    <div class="archive-grid">
+      <!-- Quarter 1 -->
+      <article class="milestone-card">
+        <div>
+          <span class="status-pill status-completed">Completed &bull; Quarter 1 (Rub')</span>
+          <h3>First Quarter of Siparah 1</h3>
+          <p><strong>Coverage:</strong> Surah Al-Fatihah (Ayat 1&ndash;7) &amp; Surah Al-Baqarah, Rukus 1&ndash;5 (Ayat 1&ndash;46).</p>
+          <p><strong>Themes:</strong> Guidance for the Muttaqin, psychology of hypocrisy, universal call to Tawhid, Prophet Adam (AS) as Khalifah, and initial address to Bani Isra'il.</p>
         </div>
+        <a class="card-link" href="Quran_Study_Log_Siparah1_Q1.html">Open First Quarter Log &rarr;</a>
+      </article>
 
-        <div class="milestone-card">
-          <div>
-            <span class="milestone-status">Completed &bull; Quarter 3 (Thalathat Arba')</span>
-            <h3>Third Quarter of Siparah 1</h3>
-            <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 10&ndash;13 (Ayat 83&ndash;112).</p>
-            <p><strong>Themes:</strong> Selective obedience to the covenant, envy (<em>Baghy</em>) toward Prophet Muhammad (SAW) and Angel Jibril (AS), the trial of Babylon, guarding respectful speech, and universal submission (<em>Islam</em>).</p>
-          </div>
-          <a class="milestone-link" href="Quran_Study_Log_Siparah1_Q3.html">Open Third Quarter Log &rarr;</a>
+      <!-- Quarter 2 -->
+      <article class="milestone-card">
+        <div>
+          <span class="status-pill status-completed">Completed &bull; Half Siparah (Nisf)</span>
+          <h3>Second Quarter of Siparah 1</h3>
+          <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 6&ndash;9 (Ayat 47&ndash;82).</p>
+          <p><strong>Themes:</strong> Historical favors upon Bani Isra'il, the twelve springs, frivolous questioning in the story of the Cow (Al-Baqarah), resurrection of the slain man, and the objective standard of salvation.</p>
         </div>
+        <a class="card-link" href="Quran_Study_Log_Siparah1_Q2.html">Open Half Siparah Log &rarr;</a>
+      </article>
 
-        <div class="milestone-card upcoming">
-          <div>
-            <span class="milestone-status">Upcoming &bull; Full Siparah 1</span>
-            <h3>Fourth Quarter of Siparah 1</h3>
-            <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 14&ndash;16 (Ayat 113&ndash;141).</p>
-            <p><strong>Themes:</strong> Sanctity of mosques, Prophet Ibrahim (AS) and Isma'il (AS) raising the foundations of the Ka'bah, the legacy of Ibrahim (AS), and the religion of pure monotheism.</p>
-          </div>
+      <!-- Quarter 3 -->
+      <article class="milestone-card">
+        <div>
+          <span class="status-pill status-completed">Completed &bull; Quarter 3 (Thalathat Arba')</span>
+          <h3>Third Quarter of Siparah 1</h3>
+          <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 10&ndash;13 (Ayat 83&ndash;112).</p>
+          <p><strong>Themes:</strong> Selective obedience to the covenant, envy (<em>Baghy</em>) toward Prophet Muhammad (SAW) and Angel Jibril (AS), the trial of Babylon, guarding respectful speech, and universal submission (<em>Islam</em>).</p>
         </div>
-      </div>
-    </section>
+        <a class="card-link" href="Quran_Study_Log_Siparah1_Q3.html">Open Third Quarter Log &rarr;</a>
+      </article>
 
-    <footer class="page-footer">
-      <p><em>"O Allah, make the Quran the spring of our hearts, the light of our chests, and the remover of our sorrows."</em></p>
+      <!-- Quarter 4 -->
+      <article class="milestone-card">
+        <div>
+          <span class="status-pill status-completed">Completed &bull; Full Siparah 1 (Rub' 4)</span>
+          <h3>Fourth Quarter of Siparah 1</h3>
+          <p><strong>Coverage:</strong> Surah Al-Baqarah, Rukus 14&ndash;16 (Ayat 113&ndash;141).</p>
+          <p><strong>Themes:</strong> Sanctity of mosques, Prophet Ibrahim (AS) and Isma'il (AS) raising the foundations of the Ka'bah, the legacy of Ibrahim (AS), and the religion of pure monotheism.</p>
+        </div>
+        <a class="card-link" href="Quran_Study_Log_Siparah1_Q4.html">Open Fourth Quarter Log &rarr;</a>
+      </article>
+
+      <!-- Complete Siparah 1 Summary -->
+      <article class="milestone-card summary-highlight">
+        <div>
+          <span class="status-pill status-summary">Milestone Summary &bull; Complete Siparah 1</span>
+          <h3>Comprehensive Summary of Siparah 1</h3>
+          <p><strong>Coverage:</strong> Complete Siparah 1 (Alif-Lam-Meem) &mdash; 17 Rukus across all 4 Quarters (Al-Fatihah 1&ndash;7 &amp; Al-Baqarah 1&ndash;141).</p>
+          <p><strong>Themes:</strong> Master thematic arc, quarter-by-quarter synthesis, core Quranic pillars, and synthesized personal takeaways carried into Siparah 2.</p>
+        </div>
+        <a class="card-link" href="Quran_Study_Log_Siparah-01-summary.html">Open Siparah 1 Summary &rarr;</a>
+      </article>
+    </div>
+
+    <footer>
+      <em>"O Allah, make the Quran the spring of our hearts, the light of our chests, and the remover of our sorrows."</em>
     </footer>
+
   </div>
 </body>
 </html>
