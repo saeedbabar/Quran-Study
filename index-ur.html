@@ -6,110 +6,263 @@
   <title>مطالعۂ قرآن و سنت کا ذخیرہ | مرکزی فہرست</title>
   <link rel="stylesheet" href="quran-study.css" />
 </head>
-<body>
+<body dir="rtl">
   <div class="container">
 
     <!-- Top Archive Navigation Bar -->
     <nav class="archive-nav" aria-label="ذخیرہ رہنمائی">
-      <a class="home-link active" href="index-ur.html">مرکزی فہرست</a>
+      <a class="home-link" href="index-ur.html">مرکزی فہرست</a>
       <div class="nav-pills">
-        <a href="Quran_Study_Log_Siparah1_Q1_ur.html">پہلا ربع (Q1)</a>
-        <a href="Quran_Study_Log_Siparah1_Q2_ur.html">دوسرا ربع (Q2)</a>
-        <a href="Quran_Study_Log_Siparah1_Q3_ur.html">تیسرا ربع (Q3)</a>
-        <a href="Quran_Study_Log_Siparah1_Q4_ur.html">چوتھا ربع (Q4)</a>
-        <a class="summary-pill" href="Quran_Study_Log_Siparah-01-summary_ur.html">مکمل خلاصہ سپارہ ۱</a>
+        <a href="Quran_Study_Log_Siparah-01-summary_ur.html" class="summary-pill">خلاصہ سپارہ ۱</a>
+        <a href="Quran_Study_Log_Siparah2_R17_ur.html">تازہ ترین: سپارہ ۲ &bull; رکوع ۱۷</a>
         <a class="lang-toggle" href="index.html" lang="en">English</a>
       </div>
     </nav>
 
     <!-- Header Banner -->
     <header>
-      <span class="badge">ذاتی مطالعہ و تدبر کا ذخیرہ</span>
+      <span class="badge">ذاتی مطالعۂ قرآن و سنت کا ذخیرہ &bull; تقسیم عرفان القرآن</span>
       <h1>مطالعۂ قرآن و سنت کا ذخیرہ</h1>
-      <p class="subtitle">منظم ربع وار (<span lang="en">Rub'</span>) مطالعہ لاگ، رکوعات کا ربط، احادیثِ مبارکہ اور ذاتی اسباق &bull; تقسیم عرفان القرآن</p>
+      <p class="subtitle">درجہ وار علمی و فکری اسباق &bull; سپارہ &larr; ربع &larr; رکوع اور سورت &larr; رکوع</p>
       <div class="meta-strip">
-        <span><strong>موجودہ سنگِ میل:</strong> سپارہ ۱ (<span class="quran-arabic" lang="ar">الٓمّٓ</span>) مکمل</span>
-        <span><strong>احاطہ شدہ آیات:</strong> سورۃ الفاتحہ (۱ تا ۷) اور سورۃ البقرہ (۱ تا ۱۴۱)</span>
-        <span><strong>اگلا مرحلہ:</strong> سپارہ ۲ (<span class="quran-arabic" lang="ar">سَيَقُولُ</span>) &mdash; رکوع ۱۷</span>
+        <span><strong>مکمل شدہ:</strong> سپارہ ۱ (چاروں ربع &bull; ۱۷ رکوع)</span>
+        <span><strong>موجودہ مطالعہ:</strong> سپارہ ۲ (<span class="quran-arabic" lang="ar">سَيَقُولُ</span>) &bull; پہلا ربع &bull; رکوع ۱۷</span>
+        <span><strong>کل درج شدہ رکوع:</strong> ۱۸ رکوع (۱۵۴ آیات)</span>
       </div>
     </header>
 
-    <!-- Overview Card -->
-    <section class="overview-card">
-      <h2>اس ذخیرے کے بارے میں</h2>
-      <p>
-        یہ ذخیرہ قرآنِ مجید کے ربع وار (<span lang="en">Rub'</span>) مطالعے کو <strong>عرفان القرآن</strong> کی تقسیم کے مطابق محفوظ کرتا ہے۔ ہر ربع لاگ میں موضوعاتی تسلسل، ہر رکوع کا پچھلے رکوع سے منطقی ربط، صحیح احادیثِ مبارکہ سے تائید، اور ذاتی تدبر و اسباق شامل ہیں۔
-      </p>
+    <!-- Hierarchical View Switcher -->
+    <div class="view-switcher">
+      <div class="view-tabs" role="tablist" aria-label="درجہ وار ترتیب">
+        <button class="view-tab-btn active" id="tab-siparah" onclick="switchView('siparah')" role="tab" aria-selected="true">
+          سپارہ وار ترتیب (سپارہ &larr; ربع &larr; رکوع)
+        </button>
+        <button class="view-tab-btn" id="tab-surah" onclick="switchView('surah')" role="tab" aria-selected="false">
+          سورت وار ترتیب (سورت &larr; رکوع)
+        </button>
+      </div>
+      <div class="tree-controls">
+        <button class="tree-ctrl-btn" onclick="toggleAll(true)">سب کھولیں</button>
+        <button class="tree-ctrl-btn" onclick="toggleAll(false)">سب بند کریں</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: SIPARAH-WISE HIERARCHY (سپارہ -> ربع -> رکوع)                -->
+    <!-- =================================================================== -->
+    <section id="view-siparah" class="hierarchy-section active" aria-labelledby="tab-siparah">
+
+      <!-- SIPARAH 2 (IN PROGRESS) -->
+      <details class="level-1" open>
+        <summary>
+          <div class="l1-title-group">
+            <h2>سپارہ ۲: سیقول (<span class="quran-arabic" lang="ar">سَيَقُولُ</span>)</h2>
+            <p>سورۃ البقرہ (آیات ۱۴۲–۲۵۲) &bull; فی الحال پہلا ربع (ربع ۱) جاری ہے</p>
+          </div>
+          <div class="l1-actions">
+            <span class="status-pill status-active">جاری ہے (۱ رکوع مکمل)</span>
+          </div>
+        </summary>
+        <div class="l1-body">
+
+          <!-- Siparah 2 -> Quarter 1 -->
+          <details class="level-2" open>
+            <summary>
+              <span class="l2-title">پہلا ربع (ربع ۱) &bull; تحویلِ قبلہ اور استقامت</span>
+              <div class="l2-meta">
+                <span>سورۃ البقرہ (۲:۱۴۲–۱۷۶)</span>
+                <span class="status-pill status-active">جاری ہے</span>
+              </div>
+            </summary>
+            <ul class="ruku-tree-list">
+              <li>
+                <a href="Quran_Study_Log_Siparah2_R17_ur.html">
+                  رکوع ۱۷: تحویلِ قبلہ اور امتِ وسط کے منصب کا اعلان (۲:۱۴۲–۱۴۷)
+                </a>
+                <span class="ruku-context-tag">انفرادی رکوع &bull; مکمل</span>
+              </li>
+              <li>
+                <span style="color: var(--muted);">رکوع ۱۸: نیکیوں میں سبقت اور اللہ کا ذکر (۲:۱۴۸–۱۵۲)</span>
+                <span class="ruku-context-tag">اگلا سبق</span>
+              </li>
+            </ul>
+          </details>
+
+        </div>
+      </details>
+
+      <!-- SIPARAH 1 (COMPLETED) -->
+      <details class="level-1">
+        <summary>
+          <div class="l1-title-group">
+            <h2>سپارہ ۱: الم (<span class="quran-arabic" lang="ar">الٓمّٓ</span>)</h2>
+            <p>سورۃ الفاتحہ (۱:۱–۷) اور سورۃ البقرہ (۲:۱–۱۴۱) &bull; ۴ ربع &bull; ۱۷ رکوع</p>
+          </div>
+          <div class="l1-actions">
+            <span class="status-pill status-complete">مکمل</span>
+            <a class="summary-link-btn" href="Quran_Study_Log_Siparah-01-summary_ur.html">خلاصہ سپارہ ۱ &larr;</a>
+          </div>
+        </summary>
+        <div class="l1-body">
+
+          <!-- Siparah 1 -> Quarter 1 -->
+          <details class="level-2">
+            <summary>
+              <span class="l2-title">پہلا ربع (ربع ۱) &bull; طلبِ ہدایت، تخلیقِ آدمؑ اور بنی اسرائیل کو پہلی دعوت</span>
+              <div class="l2-meta">
+                <span>سورۃ الفاتحہ (۱:۱–۷) اور البقرہ (۲:۱–۴۶)</span>
+                <a class="quarter-open-link" href="Quran_Study_Log_Siparah1_Q1_ur.html">پہلا ربع کھولیں &larr;</a>
+              </div>
+            </summary>
+            <ul class="ruku-tree-list">
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#fatihah">سورۃ الفاتحہ (رکوع ۱): حمدِ الٰہی اور صراطِ مستقیم کی دعا (۱:۱–۷)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-1">سورۃ البقرہ، رکوع ۱: ہدایتِ الٰہی کے سامنے انسانوں کے تین گروہ (۲:۱–۷)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-2">سورۃ البقرہ، رکوع ۲: نفاق کی نفسیات اور علامات (۲:۸–۲۰)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-3">سورۃ البقرہ، رکوع ۳: توحید کی عالمگیر دعوت اور اعجازِ قرآن (۲:۲۱–۲۹)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-4">سورۃ البقرہ، رکوع ۴: خلافتِ آدمؑ، لغزش اور توبہ کی قبولیت (۲:۳۰–۳۹)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-5">سورۃ البقرہ، رکوع ۵: بنی اسرائیل کو پہلا خطاب اور صبر و نماز کا حکم (۲:۴۰–۴۶)</a><span class="ruku-context-tag">پہلا ربع</span></li>
+            </ul>
+          </details>
+
+          <!-- Siparah 1 -> Quarter 2 -->
+          <details class="level-2">
+            <summary>
+              <span class="l2-title">دوسرا ربع (نصف سپارہ) &bull; صحرائے سینا کے معجزات، گائے کا واقعہ اور سخت دلی</span>
+              <div class="l2-meta">
+                <span>سورۃ البقرہ (۲:۴۷–۷۴)</span>
+                <a class="quarter-open-link" href="Quran_Study_Log_Siparah1_Q2_ur.html">دوسرا ربع کھولیں &larr;</a>
+              </div>
+            </summary>
+            <ul class="ruku-tree-list">
+              <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-6">سورۃ البقرہ، رکوع ۶: دس تاریخی انعامات اور فرعون سے نجات (۲:۴۷–۵۹)</a><span class="ruku-context-tag">دوسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-7">سورۃ البقرہ، رکوع ۷: پتھر سے بارہ چشمے اور ناشکری کا انجام (۲:۶۰–۶۱)</a><span class="ruku-context-tag">دوسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-8">سورۃ البقرہ، رکوع ۸: نجات کا عالمگیر معیار اور کوہِ طور کا عہد (۲:۶۲–۶۶)</a><span class="ruku-context-tag">دوسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-9">سورۃ البقرہ، رکوع ۹: گائے ذبح کرنے کا حکم اور پتھر سے زیادہ سخت دل (۲:۶۷–۷۴)</a><span class="ruku-context-tag">دوسرا ربع</span></li>
+            </ul>
+          </details>
+
+          <!-- Siparah 1 -> Quarter 3 -->
+          <details class="level-2">
+            <summary>
+              <span class="l2-title">تیسرا ربع (ثلاثہ ارباع) &bull; تحریفِ کتاب، عہد شکنی اور روحانی حسد</span>
+              <div class="l2-meta">
+                <span>سورۃ البقرہ (۲:۷۵–۱۱۲)</span>
+                <a class="quarter-open-link" href="Quran_Study_Log_Siparah1_Q3_ur.html">تیسرا ربع کھولیں &larr;</a>
+              </div>
+            </summary>
+            <ul class="ruku-tree-list">
+              <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-10">سورۃ البقرہ، رکوع ۱۰: کتاب اللہ میں تحریف اور چند روزہ آگ کا دھوکا (۲:۷۵–۸۲)</a><span class="ruku-context-tag">تیسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-11">سورۃ البقرہ، رکوع ۱۱: سماجی میثاق کے سات ستون اور جزوی اطاعت (۲:۸۳–۸۶)</a><span class="ruku-context-tag">تیسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-12">سورۃ البقرہ، رکوع ۱۲: آخری رسول ﷺ سے حسد اور حضرت جبرائیلؑ سے عداوت (۲:۸۷–۹۶)</a><span class="ruku-context-tag">تیسرا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-13">سورۃ البقرہ، رکوع ۱۳: حضرت سلیمانؑ کی براءت اور اسلم وجہہ للہ کا معیار (۲:۹۷–۱۱۲)</a><span class="ruku-context-tag">تیسرا ربع</span></li>
+            </ul>
+          </details>
+
+          <!-- Siparah 1 -> Quarter 4 -->
+          <details class="level-2">
+            <summary>
+              <span class="l2-title">چوتھا ربع (مکمل سپارہ) &bull; حضرت ابراہیمؑ کی میراث اور ذاتی جوابدہی</span>
+              <div class="l2-meta">
+                <span>سورۃ البقرہ (۲:۱۱۳–۱۴۱)</span>
+                <a class="quarter-open-link" href="Quran_Study_Log_Siparah1_Q4_ur.html">چوتھا ربع کھولیں &larr;</a>
+              </div>
+            </summary>
+            <ul class="ruku-tree-list">
+              <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-14">سورۃ البقرہ، رکوع ۱۴: فرقہ وارانہ اجارہ داری، مساجد کا احترام اور حقِ تلاوت (۲:۱۱۳–۱۲۱)</a><span class="ruku-context-tag">چوتھا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-15">سورۃ البقرہ، رکوع ۱۵: امامتِ ابراہیمؑ، تعمیرِ کعبہ اور بعثتِ نبوی ﷺ کی دعا (۲:۱۲۲–۱۲۹)</a><span class="ruku-context-tag">چوتھا ربع</span></li>
+              <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-16">سورۃ البقرہ، رکوع ۱۶: ملتِ ابراہیمی، صبغۃ اللہ اور ذاتی اعمال کا حساب (۲:۱۳۰–۱۴۱)</a><span class="ruku-context-tag">چوتھا ربع</span></li>
+            </ul>
+          </details>
+
+        </div>
+      </details>
+
     </section>
 
-    <!-- Siparah 1 Section -->
-    <article class="ruku-card">
-      <div class="ruku-header">
-        <h2>سپارہ ۱: <span class="quran-arabic" lang="ar">الٓمّٓ</span></h2>
-        <span class="ayat-tag">مکمل &bull; ۱۷ رکوع &bull; ۱۴۸ آیات</span>
-      </div>
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SURAH-WISE HIERARCHY (سورت -> رکوع)                         -->
+    <!-- =================================================================== -->
+    <section id="view-surah" class="hierarchy-section" aria-labelledby="tab-surah">
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>سنگِ میل</th>
-              <th>احاطہ</th>
-              <th>مرکزی مضامین</th>
-              <th>حیثیت</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong><a href="Quran_Study_Log_Siparah1_Q1_ur.html">پہلا ربع (<span lang="en">Rub' 1</span>)</a></strong></td>
-              <td>سورۃ الفاتحہ (۱ تا ۷)<br />سورۃ البقرہ (۱ تا ۴۶)</td>
-              <td>ہدایت کی دعا، متقین، کافرین و منافقین، توحید، خلافتِ آدم علیہ السلام اور بنی اسرائیل سے ابتدائی خطاب۔</td>
-              <td><span class="ayat-tag">مکمل</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="Quran_Study_Log_Siparah1_Q2_ur.html">دوسرا ربع (نصف سپارہ)</a></strong></td>
-              <td>سورۃ البقرہ (۴۷ تا ۸۲)<br />رکوع ۶ تا ۹</td>
-              <td>بنی اسرائیل پر انعامات کا احتساب، بارہ چشمے، گائے ذبح کرنے کا حکم، مردے کا زندہ ہونا اور دلوں کی سختی۔</td>
-              <td><span class="ayat-tag">مکمل</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="Quran_Study_Log_Siparah1_Q3_ur.html">تیسرا ربع (ثلاثہ ارباع)</a></strong></td>
-              <td>سورۃ البقرہ (۸۳ تا ۱۱۲)<br />رکوع ۱۰ تا ۱۳</td>
-              <td>عہد شکنی، آخری نبی ﷺ سے حسد، جادو اور ہاروت و ماروت کی آزمائش، اور اہلِ ایمان کو براہِ راست ہدایات۔</td>
-              <td><span class="ayat-tag">مکمل</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="Quran_Study_Log_Siparah1_Q4_ur.html">چوتھا ربع (مکمل سپارہ)</a></strong></td>
-              <td>سورۃ البقرہ (۱۱۳ تا ۱۴۱)<br />رکوع ۱۴ تا ۱۶</td>
-              <td>فرقہ وارانہ اجارہ داری کی تردید، حضرت ابراہیم علیہ السلام کی امامت، تعمیرِ کعبہ، صبغۃ اللہ اور انفرادی جوابدہی۔</td>
-              <td><span class="ayat-tag">مکمل</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="Quran_Study_Log_Siparah-01-summary_ur.html">مکمل خلاصہ سپارہ ۱</a></strong></td>
-              <td>مکمل سپارہ ۱<br />(۱۷ رکوع &bull; ۱۴۸ آیات)</td>
-              <td>چاروں ربع حصوں کا جامع خلاصہ، بنیادی قرآنی اصول، مرکزی حدیث اور مجموعی ذاتی اسباق۔</td>
-              <td><span class="ayat-tag">مکمل</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
+      <!-- SURAH 1: AL-FATIHAH -->
+      <details class="level-1" open>
+        <summary>
+          <div class="l1-title-group">
+            <h2>۱۔ سورۃ الفاتحہ (<span class="quran-arabic" lang="ar">سُورَةُ الْفَاتِحَةِ</span>)</h2>
+            <p>مکی &bull; ۷ آیات &bull; ۱ رکوع &bull; سپارہ ۱</p>
+          </div>
+          <div class="l1-actions">
+            <span class="status-pill status-complete">مکمل (۱/۱ رکوع)</span>
+          </div>
+        </summary>
+        <div class="l1-body">
+          <ul class="ruku-tree-list">
+            <li>
+              <a href="Quran_Study_Log_Siparah1_Q1_ur.html#fatihah">رکوع ۱: حمدِ الٰہی اور صراطِ مستقیم کی دعا (۱:۱–۷)</a>
+              <span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span>
+            </li>
+          </ul>
+        </div>
+      </details>
 
-    <!-- Siparah 2 Preview Section -->
-    <article class="ruku-card">
-      <div class="ruku-header">
-        <h2>سپارہ ۲: <span class="quran-arabic" lang="ar">سَيَقُولُ</span> &mdash; آئندہ مطالعہ</h2>
-        <span class="ayat-tag">سورۃ البقرہ &bull; آیت ۱۴۲ سے آغاز</span>
-      </div>
-      <div class="connection-box">
-        <strong>اگلا سنگِ میل:</strong> سپارہ ۲ کا پہلا ربع (رکوع ۱۷ تا ۲۰، آیات ۱۴۲ تا ۱۷۶) &mdash; تحویلِ قبلہ (بیت المقدس سے کعبۃ اللہ کی طرف)، امتِ وسط کا منصب، اور صبر و شکر کے احکامات۔
-      </div>
-    </article>
+      <!-- SURAH 2: AL-BAQARAH -->
+      <details class="level-1" open>
+        <summary>
+          <div class="l1-title-group">
+            <h2>۲۔ سورۃ البقرہ (<span class="quran-arabic" lang="ar">سُورَةُ الْبَقَرَةِ</span>)</h2>
+            <p>مدنی &bull; ۲۸۶ آیات &bull; ۴۰ رکوع &bull; سپارہ ۱، ۲ اور ۳ پر مشتمل</p>
+          </div>
+          <div class="l1-actions">
+            <span class="status-pill status-active">جاری ہے (۱۷/۴۰ رکوع)</span>
+          </div>
+        </summary>
+        <div class="l1-body">
+          <ul class="ruku-tree-list">
+            <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-1">رکوع ۱: ہدایت کے سامنے انسانوں کے تین گروہ (۲:۱–۷)</a><span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-2">رکوع ۲: نفاق کی نفسیات اور علامات (۲:۸–۲۰)</a><span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-3">رکوع ۳: توحید کی عالمگیر دعوت اور اعجازِ قرآن (۲:۲۱–۲۹)</a><span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-4">رکوع ۴: خلافتِ آدمؑ، لغزش اور توبہ (۲:۳۰–۳۹)</a><span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q1_ur.html#ruku-5">رکوع ۵: بنی اسرائیل کو پہلا خطاب اور صبر و نماز (۲:۴۰–۴۶)</a><span class="ruku-context-tag">سپارہ ۱ &bull; پہلا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-6">رکوع ۶: دس تاریخی انعامات اور فرعون سے نجات (۲:۴۷–۵۹)</a><span class="ruku-context-tag">سپارہ ۱ &bull; دوسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-7">رکوع ۷: پتھر سے بارہ چشمے اور ناشکری (۲:۶۰–۶۱)</a><span class="ruku-context-tag">سپارہ ۱ &bull; دوسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-8">رکوع ۸: نجات کا عالمگیر معیار اور کوہِ طور (۲:۶۲–۶۶)</a><span class="ruku-context-tag">سپارہ ۱ &bull; دوسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q2_ur.html#ruku-9">رکوع ۹: گائے کا واقعہ اور پتھر سے زیادہ سخت دل (۲:۶۷–۷۴)</a><span class="ruku-context-tag">سپارہ ۱ &bull; دوسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-10">رکوع ۱۰: تحریفِ کتاب اور چند روزہ آگ کا دھوکا (۲:۷۵–۸۲)</a><span class="ruku-context-tag">سپارہ ۱ &bull; تیسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-11">رکوع ۱۱: سماجی میثاق کے سات ستون (۲:۸۳–۸۶)</a><span class="ruku-context-tag">سپارہ ۱ &bull; تیسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-12">رکوع ۱۲: روحانی حسد اور حضرت جبرائیلؑ سے عداوت (۲:۸۷–۹۶)</a><span class="ruku-context-tag">سپارہ ۱ &bull; تیسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q3_ur.html#ruku-13">رکوع ۱۳: حضرت سلیمانؑ کی براءت اور اسلم وجہہ للہ (۲:۹۷–۱۱۲)</a><span class="ruku-context-tag">سپارہ ۱ &bull; تیسرا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-14">رکوع ۱۴: فرقہ واریت، مساجد کا احترام اور حقِ تلاوت (۲:۱۱۳–۱۲۱)</a><span class="ruku-context-tag">سپارہ ۱ &bull; چوتھا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-15">رکوع ۱۵: امامتِ ابراہیمؑ، تعمیرِ کعبہ اور بعثتِ نبوی ﷺ کی دعا (۲:۱۲۲–۱۲۹)</a><span class="ruku-context-tag">سپارہ ۱ &bull; چوتھا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah1_Q4_ur.html#ruku-16">رکوع ۱۶: ملتِ ابراہیمی، صبغۃ اللہ اور ذاتی اعمال (۲:۱۳۰–۱۴۱)</a><span class="ruku-context-tag">سپارہ ۱ &bull; چوتھا ربع</span></li>
+            <li><a href="Quran_Study_Log_Siparah2_R17_ur.html">رکوع ۱۷: تحویلِ قبلہ اور امتِ وسط کے منصب کا اعلان (۲:۱۴۲–۱۴۷)</a><span class="ruku-context-tag">سپارہ ۲ &bull; پہلا ربع (انفرادی رکوع)</span></li>
+          </ul>
+        </div>
+      </details>
+
+    </section>
 
     <footer>
-      مطالعۂ قرآن و سنت کا ذخیرہ &bull; مرکزی فہرست (تقسیم عرفان القرآن)
+      مطالعۂ قرآن و سنت کا ذخیرہ &bull; تقسیم عرفان القرآن &bull; دو لسانی مرکزی فہرست
     </footer>
 
   </div>
+
+  <script>
+    function switchView(viewName) {
+      document.getElementById('view-siparah').classList.toggle('active', viewName === 'siparah');
+      document.getElementById('view-surah').classList.toggle('active', viewName === 'surah');
+      document.getElementById('tab-siparah').classList.toggle('active', viewName === 'siparah');
+      document.getElementById('tab-surah').classList.toggle('active', viewName === 'surah');
+      document.getElementById('tab-siparah').setAttribute('aria-selected', viewName === 'siparah');
+      document.getElementById('tab-surah').setAttribute('aria-selected', viewName === 'surah');
+    }
+
+    function toggleAll(openState) {
+      const activeSection = document.querySelector('.hierarchy-section.active');
+      activeSection.querySelectorAll('details').forEach(el => {
+        el.open = openState;
+      });
+    }
+  </script>
 </body>
 </html>
