@@ -1,676 +1,682 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قرآن و سنت مطالعہ آرکائیو — مرکزی فہرست</title>
-<link rel="stylesheet" href="quran-study.css">
-<style>
-  body {
-    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
-    line-height: 2.15;
-  }
-  .index-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: space-between;
-    align-items: center;
-    margin: 22px 0;
-    padding: 16px 20px;
-    background: #ffffff;
-    border: 1px solid #d9cbb3;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(20, 61, 48, 0.05);
-  }
-  .view-tabs {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .view-tab {
-    padding: 8px 18px;
-    border-radius: 25px;
-    border: 1px solid #1B4D3E;
-    background: #ffffff;
-    color: #1B4D3E;
-    font-family: inherit;
-    font-size: 1.05rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .view-tab.active, .view-tab:hover {
-    background: #1B4D3E;
-    color: #ffffff;
-  }
-  .search-box {
-    flex: 1;
-    min-width: 240px;
-    max-width: 380px;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 8px 16px;
-    border-radius: 25px;
-    border: 1px solid #c59b27;
-    font-family: inherit;
-    font-size: 1.05rem;
-    background: #fdfbf7;
-  }
-  .siparah-card, .surah-card {
-    background: #ffffff;
-    border: 1px solid #dfd3be;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  }
-  .card-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 20px;
-    background: linear-gradient(135deg, #f7f2e7 0%, #efe6d5 100%);
-    border-bottom: 1px solid #dfd3be;
-    cursor: pointer;
-  }
-  .card-title-group h2 {
-    margin: 0;
-    font-size: 1.35rem;
-    color: #143D30;
-  }
-  .card-meta {
-    font-size: 0.98rem;
-    color: #5c5346;
-  }
-  .card-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .summary-pill {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    text-decoration: none;
-    background: #c59b27;
-    color: #143D30;
-    border: 1px solid #a88018;
-    transition: all 0.2s ease;
-  }
-  .summary-pill:hover {
-    background: #143D30;
-    color: #f4d078;
-  }
-  .card-body {
-    padding: 16px 20px;
-    display: none;
-  }
-  .siparah-card.open .card-body,
-  .surah-card.open .card-body {
-    display: block;
-  }
-  .summary-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    background: #fbf6eb;
-    border: 1px solid #d9b85c;
-    border-right: 4px solid #c59b27;
-    border-radius: 8px;
-  }
-  .quarter-block {
-    border: 1px solid #e6dcc8;
-    border-radius: 10px;
-    margin-bottom: 14px;
-    overflow: hidden;
-  }
-  .quarter-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 10px 16px;
-    background: #f9f6ef;
-    border-bottom: 1px solid #e6dcc8;
-  }
-  .quarter-title {
-    font-weight: bold;
-    color: #1B4D3E;
-    font-size: 1.12rem;
-  }
-  .quarter-link {
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.98rem;
-    color: #1B4D3E;
-    padding: 4px 12px;
-    border-radius: 16px;
-    background: #e8f1ee;
-    border: 1px solid #b8d1c9;
-  }
-  .quarter-link:hover {
-    background: #1B4D3E;
-    color: #ffffff;
-  }
-  .ruku-list {
-    list-style: none;
-    margin: 0;
-    padding: 8px 16px;
-  }
-  .ruku-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 9px 6px;
-    border-bottom: 1px dashed #e6dcc8;
-  }
-  .ruku-item:last-child {
-    border-bottom: none;
-  }
-  .ruku-link {
-    text-decoration: none;
-    color: #143D30;
-    font-weight: 600;
-    font-size: 1.08rem;
-  }
-  .ruku-link:hover {
-    color: #9e7614;
-    text-decoration: underline;
-  }
-  .status-badge {
-    padding: 3px 11px;
-    border-radius: 14px;
-    font-size: 0.88rem;
-    font-weight: bold;
-  }
-  .status-completed {
-    background: #e3f3ec;
-    color: #145a41;
-    border: 1px solid #9fd3be;
-  }
-  .status-upcoming {
-    background: #f2efe9;
-    color: #8a8173;
-    border: 1px solid #dcd5c7;
-  }
-  .locked {
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  .hidden-section {
-    display: none;
-  }
-  .stats-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    justify-content: center;
-    margin-top: 10px;
-    font-size: 1rem;
-    color: #f4e8c8;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قرآن و سنت مطالعہ آرکائیو — مرکزی فہرست</title>
+  <link rel="stylesheet" href="quran-study.css">
+  <style>
+    :root {
+      --emerald-deep: #143D30;
+      --emerald-main: #1B4D3E;
+      --gold-accent: #C59B27;
+      --gold-light: #F4D078;
+      --ivory-bg: #FAF7F0;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E2923;
+      --text-muted: #5A6B62;
+      --border-soft: #E2DACB;
+    }
+
+    body {
+      background-color: var(--ivory-bg);
+      color: var(--text-dark);
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 1.15rem;
+      line-height: 2.15;
+      margin: 0;
+      padding: 0;
+    }
+
+    header.study-header {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-main));
+      color: #FFFFFF;
+      padding: 1.8rem 1.5rem 1.4rem;
+      border-bottom: 4px solid var(--gold-accent);
+      text-align: center;
+    }
+
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .top-nav-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .pill-lang {
+      background-color: var(--gold-light);
+      color: var(--emerald-deep);
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .pill-lang:hover {
+      background-color: #FFFFFF;
+    }
+
+    .pill-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .pill-outline:hover {
+      background: var(--gold-accent);
+      color: var(--emerald-deep);
+      border-color: var(--gold-accent);
+    }
+
+    .pill-badge {
+      background: rgba(197, 155, 39, 0.25);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+    }
+
+    header.study-header h1 {
+      margin: 0.25rem 0;
+      font-size: 2.1rem;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    header.study-header p.subtitle {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: 1.15rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .view-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--emerald-main);
+      border: 2px solid var(--emerald-main);
+      padding: 0.45rem 1.4rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--emerald-main);
+      color: #FFFFFF;
+    }
+
+    /* Siparah Card */
+    details.siparah-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-right: 5px solid var(--emerald-main);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    details.siparah-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+
+    details.siparah-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.siparah-card > summary:hover {
+      background: #F4F1EA;
+    }
+
+    .siparah-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .chevron {
+      display: inline-block;
+      color: var(--gold-accent);
+      font-size: 0.95rem;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] > summary .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .siparah-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+
+    .siparah-meta {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .siparah-body {
+      padding: 0.75rem 1.25rem 1.25rem;
+      background: #FCFBF8;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .summary-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: linear-gradient(90deg, #F6EFE0, #FDFBF7);
+      border: 1px solid var(--gold-accent);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary-link {
+      color: var(--emerald-deep);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .summary-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Collapsible Quarter (Rub') Card */
+    details.quarter-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-right: 4px solid var(--gold-accent);
+      border-radius: 8px;
+      margin-bottom: 0.7rem;
+      overflow: hidden;
+    }
+
+    details.quarter-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #FAF8F3;
+      transition: background 0.15s ease;
+    }
+
+    details.quarter-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.quarter-card > summary:hover {
+      background: #F2EDE1;
+    }
+
+    .quarter-title {
+      font-weight: 700;
+      color: var(--emerald-main);
+      font-size: 1.12rem;
+    }
+
+    .quarter-range {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-right: 0.5rem;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .quarter-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .quarter-link {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      text-decoration: none;
+      background: #EFE7D4;
+      padding: 0.15rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .quarter-link:hover {
+      background: var(--gold-accent);
+      color: #FFFFFF;
+    }
+
+    .ruku-list {
+      padding: 0.6rem 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      border-top: 1px solid #EFECE4;
+    }
+
+    .ruku-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid #ECE7DC;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: all 0.15s ease;
+    }
+
+    .ruku-item:hover:not(.upcoming) {
+      border-color: var(--emerald-main);
+      background: #F3F8F6;
+      transform: translateX(-2px);
+    }
+
+    .status-pill {
+      font-size: 0.9rem;
+      padding: 0.1rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .status-completed {
+      background: #E3F3EC;
+      color: #14533C;
+      border: 1px solid #A7D7C2;
+    }
+
+    .status-upcoming {
+      background: #F3F1EC;
+      color: #8A857B;
+      border: 1px solid #E2DDD2;
+    }
+
+    .upcoming {
+      opacity: 0.56;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      border-top: 1px solid var(--border-soft);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
 
-<header class="study-header">
-  <div class="header-top-nav" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-      <a href="index.html" class="lang-toggle" style="background:#c59b27; color:#143D30; padding:5px 14px; border-radius:20px; font-weight:bold; text-decoration:none;">English</a>
-      <a href="Quran_Study_Log_Siparah-01-summary_ur.html" style="color:#ffffff; text-decoration:none; padding:5px 14px; border-radius:20px; border:1px solid rgba(255,255,255,0.35);">خلاصہ سپارہ ۱</a>
+  <header class="study-header">
+    <div class="top-bar">
+      <div class="top-nav-group">
+        <a href="index.html" class="pill-btn pill-lang">English</a>
+        <a href="Quran_Study_Log_Siparah1_Summary_ur.html" class="pill-btn pill-outline" data-summary="1">خلاصہ سپارہ ۱</a>
+      </div>
+      <div class="pill-badge" id="latest-badge">تازہ ترین: سپارہ ۲ رکوع ۲۰</div>
     </div>
-    <span id="latest-badge" style="background:rgba(255,255,255,0.14); color:#f4d078; padding:5px 15px; border-radius:20px; border:1px solid rgba(244,208,120,0.45); font-weight:bold;">
-      تازہ ترین: سپارہ ۲ رکوع ۲۰
-    </span>
-  </div>
-  <h1>قرآن و سنت مطالعہ آرکائیو — مرکزی فہرست</h1>
-  <p class="subtitle">مکمل ۳۰ سپارے، ۱۲۰ ربع، ۱۱۴ سورتیں اور ۵۵۸ رکوع — عرفانُ القرآن تقسیم کے مطابق</p>
-  <div class="stats-bar" id="progress-summary-bar">
-    <span>مکمل شدہ رکوع: <strong id="completed-count-text">۲۰ / ۵۵۸</strong></span>
-    <span>•</span>
-    <span>مکمل شدہ ربع: <strong id="completed-quarters-text">۴ / ۱۲۰</strong></span>
-  </div>
-</header>
+    <h1>قرآن و سنت مطالعہ آرکائیو — مرکزی فہرست</h1>
+    <p class="subtitle">مکمل ۳۰ سپارے، ۱۲۰ ربع، ۱۱۴ سورتیں اور ۵۵۸ رکوع — عرفانُ القرآن کی تقسیم کے مطابق</p>
+  </header>
 
-<main class="container" style="max-width: 1120px; margin: 0 auto; padding: 0 18px 40px;">
-
-  <div class="index-controls">
+  <main class="container">
     <div class="view-tabs">
-      <button class="view-tab active" id="tab-siparah" onclick="switchView('siparah')">سپارہ وار ترتیب (سپارہ ← ربع ← رکوع)</button>
-      <button class="view-tab" id="tab-surah" onclick="switchView('surah')">سورت وار ترتیب (سورت ← رکوع)</button>
+      <button type="button" class="tab-btn active" id="btn-siparah-view" onclick="switchView('siparah')">سپارہ وار ترتیب (سپارہ ← ربع ← رکوع)</button>
+      <button type="button" class="tab-btn" id="btn-surah-view" onclick="switchView('surah')">سورت وار ترتیب (سورت ← رکوع)</button>
     </div>
-    <div class="search-box">
-      <input type="text" id="search-input" placeholder="سورت، سپارہ یا رکوع تلاش کریں..." oninput="filterArchive()">
-    </div>
-  </div>
 
-  <div id="siparah-view"></div>
-  <div id="surah-view" class="hidden-section"></div>
+    <div id="siparah-view"></div>
+    <div id="surah-view" class="hidden"></div>
+  </main>
 
-</main>
+  <footer>
+    قرآن و سنت مطالعہ آرکائیو • ذاتی علمی و روحانی ذخیرہ • عرفانُ القرآن کی ربع تقسیم کے مطابق مرتب کردہ
+  </footer>
 
-<script src="study-progress.js"></script>
-<script>
-const progress = window.QURAN_STUDY_PROGRESS || {
-  maxCompletedRuku: 20,
-  completedQuarters: ["1-1", "1-2", "1-3", "1-4"],
-  completedSummaries: [1]
-};
-
-const surahs = [
-  { num: 1, ar: "الفاتحہ", en: "Al-Fatihah", rukus: 1 },
-  { num: 2, ar: "البقرہ", en: "Al-Baqarah", rukus: 40 },
-  { num: 3, ar: "آل عمران", en: "Aal-e-Imran", rukus: 20 },
-  { num: 4, ar: "النساء", en: "An-Nisa", rukus: 24 },
-  { num: 5, ar: "المائدہ", en: "Al-Ma'idah", rukus: 16 },
-  { num: 6, ar: "الانعام", en: "Al-An'am", rukus: 20 },
-  { num: 7, ar: "الاعراف", en: "Al-A'raf", rukus: 24 },
-  { num: 8, ar: "الانفال", en: "Al-Anfal", rukus: 10 },
-  { num: 9, ar: "التوبہ", en: "At-Tawbah", rukus: 16 },
-  { num: 10, ar: "یونس", en: "Yunus", rukus: 11 },
-  { num: 11, ar: "ہود", en: "Hud", rukus: 10 },
-  { num: 12, ar: "یوسف", en: "Yusuf", rukus: 12 },
-  { num: 13, ar: "الرعد", en: "Ar-Ra'd", rukus: 6 },
-  { num: 14, ar: "ابراہیم", en: "Ibrahim", rukus: 7 },
-  { num: 15, ar: "الحجر", en: "Al-Hijr", rukus: 6 },
-  { num: 16, ar: "النحل", en: "An-Nahl", rukus: 16 },
-  { num: 17, ar: "بنی اسرائیل", en: "Al-Isra", rukus: 12 },
-  { num: 18, ar: "الکہف", en: "Al-Kahf", rukus: 12 },
-  { num: 19, ar: "مریم", en: "Maryam", rukus: 6 },
-  { num: 20, ar: "طٰہٰ", en: "Ta-Ha", rukus: 8 },
-  { num: 21, ar: "الانبیاء", en: "Al-Anbiya", rukus: 7 },
-  { num: 22, ar: "الحج", en: "Al-Hajj", rukus: 10 },
-  { num: 23, ar: "المؤمنون", en: "Al-Mu'minun", rukus: 6 },
-  { num: 24, ar: "النور", en: "An-Nur", rukus: 9 },
-  { num: 25, ar: "الفرقان", en: "Al-Furqan", rukus: 6 },
-  { num: 26, ar: "الشعراء", en: "Ash-Shu'ara", rukus: 11 },
-  { num: 27, ar: "النمل", en: "An-Naml", rukus: 7 },
-  { num: 28, ar: "القصص", en: "Al-Qasas", rukus: 9 },
-  { num: 29, ar: "العنکبوت", en: "Al-Ankabut", rukus: 7 },
-  { num: 30, ar: "الروم", en: "Ar-Rum", rukus: 6 },
-  { num: 31, ar: "لقمان", en: "Luqman", rukus: 4 },
-  { num: 32, ar: "السجدہ", en: "As-Sajdah", rukus: 3 },
-  { num: 33, ar: "الاحزاب", en: "Al-Ahzab", rukus: 9 },
-  { num: 34, ar: "سبا", en: "Saba", rukus: 6 },
-  { num: 35, ar: "فاطر", en: "Fatir", rukus: 5 },
-  { num: 36, ar: "یٰسٓ", en: "Ya-Sin", rukus: 5 },
-  { num: 37, ar: "الصافات", en: "As-Saffat", rukus: 5 },
-  { num: 38, ar: "صٓ", en: "Sad", rukus: 5 },
-  { num: 39, ar: "الزمر", en: "Az-Zumar", rukus: 8 },
-  { num: 40, ar: "المؤمن", en: "Ghafir", rukus: 9 },
-  { num: 41, ar: "حٰم السجدہ", en: "Fussilat", rukus: 6 },
-  { num: 42, ar: "الشوریٰ", en: "Ash-Shura", rukus: 5 },
-  { num: 43, ar: "الزخرف", en: "Az-Zukhruf", rukus: 7 },
-  { num: 44, ar: "الدخان", en: "Ad-Dukhan", rukus: 3 },
-  { num: 45, ar: "الجاثیہ", en: "Al-Jathiyah", rukus: 4 },
-  { num: 46, ar: "الاحقاف", en: "Al-Ahqaf", rukus: 4 },
-  { num: 47, ar: "محمد", en: "Muhammad", rukus: 4 },
-  { num: 48, ar: "الفتح", en: "Al-Fath", rukus: 4 },
-  { num: 49, ar: "الحجرات", en: "Al-Hujurat", rukus: 2 },
-  { num: 50, ar: "قٓ", en: "Qaf", rukus: 3 },
-  { num: 51, ar: "الذاریات", en: "Adh-Dhariyat", rukus: 3 },
-  { num: 52, ar: "الطور", en: "At-Tur", rukus: 2 },
-  { num: 53, ar: "النجم", en: "An-Najm", rukus: 3 },
-  { num: 54, ar: "القمر", en: "Al-Qamar", rukus: 3 },
-  { num: 55, ar: "الرحمٰن", en: "Ar-Rahman", rukus: 3 },
-  { num: 56, ar: "الواقعہ", en: "Al-Waqi'ah", rukus: 3 },
-  { num: 57, ar: "الحدید", en: "Al-Hadid", rukus: 4 },
-  { num: 58, ar: "المجادلہ", en: "Al-Mujadila", rukus: 3 },
-  { num: 59, ar: "الحشر", en: "Al-Hashr", rukus: 3 },
-  { num: 60, ar: "الممتحنہ", en: "Al-Mumtahanah", rukus: 2 },
-  { num: 61, ar: "الصف", en: "As-Saff", rukus: 2 },
-  { num: 62, ar: "الجمعہ", en: "Al-Jumu'ah", rukus: 2 },
-  { num: 63, ar: "المنافقون", en: "Al-Munafiqun", rukus: 2 },
-  { num: 64, ar: "التغابن", en: "At-Taghabun", rukus: 2 },
-  { num: 65, ar: "الطلاق", en: "At-Talaq", rukus: 2 },
-  { num: 66, ar: "التحریم", en: "At-Tahrim", rukus: 2 },
-  { num: 67, ar: "الملک", en: "Al-Mulk", rukus: 2 },
-  { num: 68, ar: "القلم", en: "Al-Qalam", rukus: 2 },
-  { num: 69, ar: "الحاقہ", en: "Al-Haqqah", rukus: 2 },
-  { num: 70, ar: "المعارج", en: "Al-Ma'arij", rukus: 2 },
-  { num: 71, ar: "نوح", en: "Nuh", rukus: 2 },
-  { num: 72, ar: "الجن", en: "Al-Jinn", rukus: 2 },
-  { num: 73, ar: "المزمل", en: "Al-Muzzammil", rukus: 2 },
-  { num: 74, ar: "المدثر", en: "Al-Muddaththir", rukus: 2 },
-  { num: 75, ar: "القیامہ", en: "Al-Qiyamah", rukus: 2 },
-  { num: 76, ar: "الدہر", en: "Al-Insan", rukus: 2 },
-  { num: 77, ar: "المرسلات", en: "Al-Mursalat", rukus: 2 },
-  { num: 78, ar: "النبا", en: "An-Naba", rukus: 2 },
-  { num: 79, ar: "النازعات", en: "An-Nazi'at", rukus: 2 },
-  { num: 80, ar: "عبس", en: "Abasa", rukus: 1 },
-  { num: 81, ar: "التکویر", en: "At-Takwir", rukus: 1 },
-  { num: 82, ar: "الانفطار", en: "Al-Infitar", rukus: 1 },
-  { num: 83, ar: "المطففین", en: "Al-Mutaffifin", rukus: 1 },
-  { num: 84, ar: "الانشقاق", en: "Al-Inshiqaq", rukus: 1 },
-  { num: 85, ar: "البروج", en: "Al-Buruj", rukus: 1 },
-  { num: 86, ar: "الطارق", en: "At-Tariq", rukus: 1 },
-  { num: 87, ar: "الاعلیٰ", en: "Al-A'la", rukus: 1 },
-  { num: 88, ar: "الغاشیہ", en: "Al-Ghashiyah", rukus: 1 },
-  { num: 89, ar: "الفجر", en: "Al-Fajr", rukus: 1 },
-  { num: 90, ar: "البلد", en: "Al-Balad", rukus: 1 },
-  { num: 91, ar: "الشمس", en: "Ash-Shams", rukus: 1 },
-  { num: 92, ar: "اللیل", en: "Al-Layl", rukus: 1 },
-  { num: 93, ar: "الضحیٰ", en: "Ad-Duha", rukus: 1 },
-  { num: 94, ar: "الم نشرح", en: "Ash-Sharh", rukus: 1 },
-  { num: 95, ar: "التین", en: "At-Tin", rukus: 1 },
-  { num: 96, ar: "العلق", en: "Al-Alaq", rukus: 1 },
-  { num: 97, ar: "القدر", en: "Al-Qadr", rukus: 1 },
-  { num: 98, ar: "البینہ", en: "Al-Bayyinah", rukus: 1 },
-  { num: 99, ar: "الزلزال", en: "Az-Zalzalah", rukus: 1 },
-  { num: 100, ar: "العادیات", en: "Al-Adiyat", rukus: 1 },
-  { num: 101, ar: "القارعہ", en: "Al-Qari'ah", rukus: 1 },
-  { num: 102, ar: "التکاثر", en: "At-Takathur", rukus: 1 },
-  { num: 103, ar: "العصر", en: "Al-Asr", rukus: 1 },
-  { num: 104, ar: "الہمزہ", en: "Al-Humazah", rukus: 1 },
-  { num: 105, ar: "الفیل", en: "Al-Fil", rukus: 1 },
-  { num: 106, ar: "قریش", en: "Quraysh", rukus: 1 },
-  { num: 107, ar: "الماعون", en: "Al-Ma'un", rukus: 1 },
-  { num: 108, ar: "الکوثر", en: "Al-Kawthar", rukus: 1 },
-  { num: 109, ar: "الکافرون", en: "Al-Kafirun", rukus: 1 },
-  { num: 110, ar: "النصر", en: "An-Nasr", rukus: 1 },
-  { num: 111, ar: "اللہب", en: "Al-Masad", rukus: 1 },
-  { num: 112, ar: "الاخلاص", en: "Al-Ikhlas", rukus: 1 },
-  { num: 113, ar: "الفلق", en: "Al-Falaq", rukus: 1 },
-  { num: 114, ar: "الناس", en: "An-Nas", rukus: 1 }
-];
-
-const rukuTitlesUr = {
-  1: { title: "سورۃ الفاتحہ (افتتاحیہ) (۱:۱–۷)", studyNum: 0, file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-  2: { title: "البقرہ — رکوع ۱: انسانوں کے تین گروہ (۲:۱–۷)", studyNum: 1, file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-  3: { title: "البقرہ — رکوع ۲: نفاق کی حقیقت اور علامات (۲:۸–۲۰)", studyNum: 2, file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-  4: { title: "البقرہ — رکوع ۳: توحید کی عالمگیر دعوت (۲:۲۱–۲۹)", studyNum: 3, file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-  5: { title: "البقرہ — رکوع ۴: تخلیقِ آدمؑ اور خلافتِ ارضی (۲:۳۰–۳۹)", studyNum: 4, file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-  6: { title: "البقرہ — رکوع ۵: بنی اسرائیل کو دعوتِ حق (۲:۴۰–۴۶)", studyNum: 5, file: "Quran_Study_Log_Siparah1_Q2_ur.html" },
-  7: { title: "البقرہ — رکوع ۶: بنی اسرائیل پر دس انعامات (۲:۴۷–۵۹)", studyNum: 6, file: "Quran_Study_Log_Siparah1_Q2_ur.html" },
-  8: { title: "البقرہ — رکوع ۷: بارہ چشمے اور ناشکری (۲:۶۰–۶۱)", studyNum: 7, file: "Quran_Study_Log_Siparah1_Q2_ur.html" },
-  9: { title: "البقرہ — رکوع ۸: گائے ذبح کرنے کا واقعہ (۲:۶۲–۷۱)", studyNum: 8, file: "Quran_Study_Log_Siparah1_Q2_ur.html" },
-  10: { title: "البقرہ — رکوع ۹: پتھروں سے زیادہ سخت دل (۲:۷۲–۷۴)", studyNum: 9, file: "Quran_Study_Log_Siparah1_Q3_ur.html" },
-  11: { title: "البقرہ — رکوع ۱۰: تحریفِ کتاب اور جھوٹی آرزوئیں (۲:۷۵–۸۲)", studyNum: 10, file: "Quran_Study_Log_Siparah1_Q3_ur.html" },
-  12: { title: "البقرہ — رکوع ۱۱: میثاقِ بنی اسرائیل کے سات نکات (۲:۸۳–۸۶)", studyNum: 11, file: "Quran_Study_Log_Siparah1_Q3_ur.html" },
-  13: { title: "البقرہ — رکوع ۱۲: حسد اور انبیاء کی تکذیب (۲:۸۷–۹۶)", studyNum: 12, file: "Quran_Study_Log_Siparah1_Q3_ur.html" },
-  14: { title: "البقرہ — رکوع ۱۳: جبریلؑ سے عداوت اور اسلم وجہہ (۲:۹۷–۱۱۲)", studyNum: 13, file: "Quran_Study_Log_Siparah1_Q4_ur.html" },
-  15: { title: "البقرہ — رکوع ۱۴: مساجد کا احترام اور حقِ تلاوت (۲:۱۱۳–۱۲۱)", studyNum: 14, file: "Quran_Study_Log_Siparah1_Q4_ur.html" },
-  16: { title: "البقرہ — رکوع ۱۵: حضرت ابراہیمؑ اور تعمیرِ کعبہ (۲:۱۲۲–۱۲۹)", studyNum: 15, file: "Quran_Study_Log_Siparah1_Q4_ur.html" },
-  17: { title: "البقرہ — رکوع ۱۶: ملتِ ابراہیمی اور صبغۃ اللہ (۲:۱۳۰–۱۴۱)", studyNum: 16, file: "Quran_Study_Log_Siparah1_Q4_ur.html" },
-  18: { title: "البقرہ — رکوع ۱۷: تحویلِ قبلہ اور امتِ وسط (۲:۱۴۲–۱۴۷)", studyNum: 17, file: "Quran_Study_Log_Siparah2_R17_ur.html" },
-  19: { title: "البقرہ — رکوع ۱۸: نیکیوں میں سبقت اور ذکرِ الٰہی (۲:۱۴۸–۱۵۲)", studyNum: 18, file: "Quran_Study_Log_Siparah2_R18_ur.html" },
-  20: { title: "البقرہ — رکوع ۱۹: صبر و نماز، صفا مروہ اور خالص توحید (۲:۱۵۳–۱۶۳)", studyNum: 19, file: "Quran_Study_Log_Siparah2_R19_ur.html" },
-  21: { title: "البقرہ — رکوع ۲۰: کائناتی نشانیاں، اللہ سے شدید محبت اور قیامت کی بیزاری (۲:۱۶۴–۱۶۷)", studyNum: 20, file: "Quran_Study_Log_Siparah2_R20_ur.html" },
-  22: { title: "البقرہ — رکوع ۲۱: حلال و طیب رزق، شیطان کے نقشِ قدم اور کتمانِ حق (۲:۱۶۸–۱۷۶)", studyNum: 21, file: "Quran_Study_Log_Siparah2_R21_ur.html" }
-};
-
-const siparahData = [
-  {
-    num: 1, ar: "الٓمّٓ", range: "مصحف رکوع ۱ تا ۱۷", startRuku: 1, endRuku: 17,
-    quarters: [
-      { q: 1, name: "پہلا ربع (ربع اول)", verseRange: "الفاتحہ ۱:۱ – البقرہ ۲:۴۶", rukus: [1, 2, 3, 4, 5] },
-      { q: 2, name: "دوسرا ربع (نصف)", verseRange: "البقرہ ۲:۴۷ – ۲:۷۴", rukus: [6, 7, 8, 9] },
-      { q: 3, name: "تیسرا ربع (ربع ثالث)", verseRange: "البقرہ ۲:۷۵ – ۲:۱۱۲", rukus: [10, 11, 12, 13] },
-      { q: 4, name: "چوتھا ربع (مکمل)", verseRange: "البقرہ ۲:۱۱۳ – ۲:۱۴۱", rukus: [14, 15, 16, 17] }
-    ]
-  },
-  {
-    num: 2, ar: "سَيَقُولُ", range: "مصحف رکوع ۱۸ تا ۳۳", startRuku: 18, endRuku: 33,
-    quarters: [
-      { q: 1, name: "پہلا ربع (ربع اول)", verseRange: "البقرہ ۲:۱۴۲ – ۲:۱۷۶", rukus: [18, 19, 20, 21, 22] },
-      { q: 2, name: "دوسرا ربع (نصف)", verseRange: "البقرہ ۲:۱۷۷ – ۲:۲۰۲", rukus: [23, 24, 25] },
-      { q: 3, name: "تیسرا ربع (ربع ثالث)", verseRange: "البقرہ ۲:۲۰۳ – ۲:۲۳۲", rukus: [26, 27, 28, 29] },
-      { q: 4, name: "چوتھا ربع (مکمل)", verseRange: "البقرہ ۲:۲۳۳ – ۲:۲۵۲", rukus: [30, 31, 32, 33] }
-    ]
-  },
-  { num: 3, ar: "تِلْكَ الرُّسُلُ", range: "مصحف رکوع ۳۴ تا ۵۰", startRuku: 34, endRuku: 50 },
-  { num: 4, ar: "لَنْ تَنَالُوا", range: "مصحف رکوع ۵۱ تا ۶۸", startRuku: 51, endRuku: 68 },
-  { num: 5, ar: "وَالْمُحْصَنَاتُ", range: "مصحف رکوع ۶۹ تا ۸۷", startRuku: 69, endRuku: 87 },
-  { num: 6, ar: "لَا يُحِبُّ اللّٰهُ", range: "مصحف رکوع ۸۸ تا ۱۰۵", startRuku: 88, endRuku: 105 },
-  { num: 7, ar: "وَإِذَا سَمِعُوا", range: "مصحف رکوع ۱۰۶ تا ۱۲۳", startRuku: 106, endRuku: 123 },
-  { num: 8, ar: "وَلَوْ أَنَّنَا", range: "مصحف رکوع ۱۲۴ تا ۱۴۱", startRuku: 124, endRuku: 141 },
-  { num: 9, ar: "قَالَ الْمَلَأُ", range: "مصحف رکوع ۱۴۲ تا ۱۶۰", startRuku: 142, endRuku: 160 },
-  { num: 10, ar: "وَاعْلَمُوا", range: "مصحف رکوع ۱۶۱ تا ۱۷۸", startRuku: 161, endRuku: 178 },
-  { num: 11, ar: "يَعْتَذِرُونَ", range: "مصحف رکوع ۱۷۹ تا ۱۹۷", startRuku: 179, endRuku: 197 },
-  { num: 12, ar: "وَمَا مِنْ دَابَّةٍ", range: "مصحف رکوع ۱۹۸ تا ۲۱۵", startRuku: 198, endRuku: 215 },
-  { num: 13, ar: "وَمَا أُبَرِّئُ", range: "مصحف رکوع ۲۱۶ تا ۲۳۴", startRuku: 216, endRuku: 234 },
-  { num: 14, ar: "رُبَمَا", range: "مصحف رکوع ۲۳۵ تا ۲۵۳", startRuku: 235, endRuku: 253 },
-  { num: 15, ar: "سُبْحَانَ الَّذِي", range: "مصحف رکوع ۲۵۴ تا ۲۷۳", startRuku: 254, endRuku: 273 },
-  { num: 16, ar: "قَالَ أَلَمْ", range: "مصحف رکوع ۲۷۴ تا ۲۹۳", startRuku: 274, endRuku: 293 },
-  { num: 17, ar: "اقْتَرَبَ", range: "مصحف رکوع ۲۹۴ تا ۳۱۱", startRuku: 294, endRuku: 311 },
-  { num: 18, ar: "قَدْ أَفْلَحَ", range: "مصحف رکوع ۳۱۲ تا ۳۳۰", startRuku: 312, endRuku: 330 },
-  { num: 19, ar: "وَقَالَ الَّذِينَ", range: "مصحف رکوع ۳۳۱ تا ۳۵۰", startRuku: 331, endRuku: 350 },
-  { num: 20, ar: "أَمَّنْ خَلَقَ", range: "مصحف رکوع ۳۵۱ تا ۳۶۹", startRuku: 351, endRuku: 369 },
-  { num: 21, ar: "اتْلُ مَا أُوحِيَ", range: "مصحف رکوع ۳۷۰ تا ۳۸۸", startRuku: 370, endRuku: 388 },
-  { num: 22, ar: "وَمَنْ يَقْنُتْ", range: "مصحف رکوع ۳۸۹ تا ۴۰۷", startRuku: 389, endRuku: 407 },
-  { num: 23, ar: "وَمَا لِيَ", range: "مصحف رکوع ۴۰۸ تا ۴۲۷", startRuku: 408, endRuku: 427 },
-  { num: 24, ar: "فَمَنْ أَظْلَمُ", range: "مصحف رکوع ۴۲۸ تا ۴۴۶", startRuku: 428, endRuku: 446 },
-  { num: 25, ar: "إِلَيْهِ يُرَدُّ", range: "مصحف رکوع ۴۴۷ تا ۴۶۶", startRuku: 447, endRuku: 466 },
-  { num: 26, ar: "حٰمٓ", range: "مصحف رکوع ۴۶۷ تا ۴۸۶", startRuku: 467, endRuku: 486 },
-  { num: 27, ar: "قَالَ فَمَا خَطْبُكُمْ", range: "مصحف رکوع ۴۸۷ تا ۵۰۶", startRuku: 487, endRuku: 506 },
-  { num: 28, ar: "قَدْ سَمِعَ اللّٰهُ", range: "مصحف رکوع ۵۰۷ تا ۵۲۶", startRuku: 507, endRuku: 526 },
-  { num: 29, ar: "تَبَارَكَ الَّذِي", range: "مصحف رکوع ۵۲۷ تا ۵۴۲", startRuku: 527, endRuku: 542 },
-  { num: 30, ar: "عَمَّ يَتَسَاءَلُونَ", range: "مصحف رکوع ۵۴۳ تا ۵۵۸", startRuku: 543, endRuku: 558 }
-];
-
-function toUrduDigits(num) {
-  const map = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-  return String(num).replace(/\d/g, d => map[d]);
-}
-
-const mushafRukuMap = {};
-let mCounter = 1;
-surahs.forEach(s => {
-  for (let r = 1; r <= s.rukus; r++) {
-    let sipNum = 1;
-    for (const sp of siparahData) {
-      if (mCounter >= sp.startRuku && mCounter <= sp.endRuku) {
-        sipNum = sp.num;
-        break;
-      }
-    }
-    const studyNum = mCounter - 1;
-    const custom = rukuTitlesUr[mCounter];
-    mushafRukuMap[mCounter] = {
-      mushafRuku: mCounter,
-      studyNum: studyNum,
-      surahNum: s.num,
-      surahAr: s.ar,
-      surahEn: s.en,
-      surahRuku: r,
-      siparahNum: sipNum,
-      title: custom ? custom.title : `سورۃ ${s.ar} — رکوع ${toUrduDigits(r)} (مصحف رکوع ${toUrduDigits(mCounter)})`,
-      file: custom ? custom.file : `Quran_Study_Log_Siparah${sipNum}_R${studyNum}_ur.html`
+  <script src="study-progress.js"></script>
+  <script>
+    const progress = window.QURAN_STUDY_PROGRESS || {
+      maxCompletedRuku: 20,
+      completedQuarters: ["1-1", "1-2", "1-3", "1-4"],
+      completedSummaries: [1]
     };
-    mCounter++;
-  }
-});
 
-function isRukuCompleted(mushafRuku) {
-  const info = mushafRukuMap[mushafRuku];
-  return info && info.studyNum <= progress.maxCompletedRuku;
-}
+    const maxRuku = Number(progress.maxCompletedRuku || 0);
+    const completedQuarters = new Set(progress.completedQuarters || []);
+    const completedSummaries = new Set(progress.completedSummaries || []);
 
-function buildQuartersForSiparah(sp) {
-  if (sp.quarters) return sp.quarters;
-  const total = sp.endRuku - sp.startRuku + 1;
-  const baseSize = Math.floor(total / 4);
-  const rem = total % 4;
-  const names = ["پہلا ربع (ربع اول)", "دوسرا ربع (نصف)", "تیسرا ربع (ربع ثالث)", "چوتھا ربع (مکمل)"];
-  const qs = [];
-  let cur = sp.startRuku;
-  for (let i = 0; i < 4; i++) {
-    const count = baseSize + (i < rem ? 1 : 0);
-    const list = [];
-    for (let k = 0; k < count; k++) list.push(cur++);
-    qs.push({
-      q: i + 1,
-      name: names[i],
-      verseRange: `مصحف رکوع ${toUrduDigits(list[0])} تا ${toUrduDigits(list[list.length - 1])}`,
-      rukus: list
+    const latestBadge = document.getElementById("latest-badge");
+    if (latestBadge && maxRuku > 0) {
+      const latestSiparah = maxRuku <= 16 ? 1 : 2;
+      latestBadge.textContent = "تازہ ترین: سپارہ " + toUrduDigits(latestSiparah) + " رکوع " + toUrduDigits(maxRuku);
+    }
+
+    function toUrduDigits(num) {
+      const map = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+      return String(num).replace(/[0-9]/g, d => map[Number(d)]);
+    }
+
+    // Detailed Rukus 1–21 (Mushaf Rukus 1–22)
+    const detailedRukus = [
+      { mushaf: 1, surahNum: 1, surahUr: "الفاتحہ", rukuInSurah: 0, siparah: 1, quarter: "1-1", title: "سورۃ الفاتحہ (افتتاحیہ)", range: "1:1–7", file: "Quran_Study_Log_Surah1_Fatihah_ur.html" },
+      { mushaf: 2, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 1, siparah: 1, quarter: "1-1", title: "انسانوں کے تین گروہ", range: "2:1–7", file: "Quran_Study_Log_Siparah1_R1_ur.html" },
+      { mushaf: 3, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 2, siparah: 1, quarter: "1-1", title: "نفاق کی حقیقت اور علامات", range: "2:8–20", file: "Quran_Study_Log_Siparah1_R2_ur.html" },
+      { mushaf: 4, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 3, siparah: 1, quarter: "1-1", title: "توحید کی عالمگیر دعوت", range: "2:21–29", file: "Quran_Study_Log_Siparah1_R3_ur.html" },
+      { mushaf: 5, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 4, siparah: 1, quarter: "1-1", title: "تخلیقِ آدمؑ اور خلافتِ ارضی", range: "2:30–39", file: "Quran_Study_Log_Siparah1_R4_ur.html" },
+      { mushaf: 6, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 5, siparah: 1, quarter: "1-2", title: "بنی اسرائیل کو دعوتِ حق", range: "2:40–46", file: "Quran_Study_Log_Siparah1_R5_ur.html" },
+      { mushaf: 7, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 6, siparah: 1, quarter: "1-2", title: "بنی اسرائیل پر دس انعامات", range: "2:47–59", file: "Quran_Study_Log_Siparah1_R6_ur.html" },
+      { mushaf: 8, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 7, siparah: 1, quarter: "1-2", title: "بارہ چشمے اور ناشکری", range: "2:60–61", file: "Quran_Study_Log_Siparah1_R7_ur.html" },
+      { mushaf: 9, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 8, siparah: 1, quarter: "1-2", title: "گائے ذبح کرنے کا واقعہ", range: "2:62–71", file: "Quran_Study_Log_Siparah1_R8_ur.html" },
+      { mushaf: 10, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 9, siparah: 1, quarter: "1-3", title: "پتھروں سے زیادہ سخت دل", range: "2:72–74", file: "Quran_Study_Log_Siparah1_R9_ur.html" },
+      { mushaf: 11, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 10, siparah: 1, quarter: "1-3", title: "تحریفِ کتاب اور جھوٹی آرزوئیں", range: "2:75–82", file: "Quran_Study_Log_Siparah1_R10_ur.html" },
+      { mushaf: 12, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 11, siparah: 1, quarter: "1-3", title: "میثاقِ بنی اسرائیل کے سات نکات", range: "2:83–86", file: "Quran_Study_Log_Siparah1_R11_ur.html" },
+      { mushaf: 13, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 12, siparah: 1, quarter: "1-3", title: "حسد اور انبیاء کی تکذیب", range: "2:87–96", file: "Quran_Study_Log_Siparah1_R12_ur.html" },
+      { mushaf: 14, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 13, siparah: 1, quarter: "1-4", title: "جبریلؑ سے عداوت اور اسلم وجہہ", range: "2:97–112", file: "Quran_Study_Log_Siparah1_R13_ur.html" },
+      { mushaf: 15, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 14, siparah: 1, quarter: "1-4", title: "مساجد کا احترام اور حقِ تلاوت", range: "2:113–121", file: "Quran_Study_Log_Siparah1_R14_ur.html" },
+      { mushaf: 16, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 15, siparah: 1, quarter: "1-4", title: "حضرت ابراہیمؑ اور تعمیرِ کعبہ", range: "2:122–129", file: "Quran_Study_Log_Siparah1_R15_ur.html" },
+      { mushaf: 17, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 16, siparah: 1, quarter: "1-4", title: "ملتِ ابراہیمی اور صبغۃ اللہ", range: "2:130–141", file: "Quran_Study_Log_Siparah1_R16_ur.html" },
+      { mushaf: 18, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 17, siparah: 2, quarter: "2-1", title: "تحویلِ قبلہ اور امتِ وسط", range: "2:142–147", file: "Quran_Study_Log_Siparah2_R17_ur.html" },
+      { mushaf: 19, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 18, siparah: 2, quarter: "2-1", title: "نیکیوں میں سبقت اور ذکرِ الٰہی", range: "2:148–152", file: "Quran_Study_Log_Siparah2_R18_ur.html" },
+      { mushaf: 20, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 19, siparah: 2, quarter: "2-1", title: "صبر و نماز، صفا مروہ اور خالص توحید", range: "2:153–163", file: "Quran_Study_Log_Siparah2_R19_ur.html" },
+      { mushaf: 21, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 20, siparah: 2, quarter: "2-1", title: "کائنات کی آٹھ نشانیاں، شدید محبتِ الٰہی اور قیامت کی بیزاری", range: "2:164–167", file: "Quran_Study_Log_Siparah2_R20_ur.html" },
+      { mushaf: 22, surahNum: 2, surahUr: "البقرہ", rukuInSurah: 21, siparah: 2, quarter: "2-1", title: "حلال و طیب رزق، شیطان کے نقشِ قدم اور حقیقی نیکی", range: "2:168–176", file: "Quran_Study_Log_Siparah2_R21_ur.html" }
+    ];
+
+    const surahsMeta = [
+      [1,"الفاتحہ","Al-Fatihah",1],[2,"البقرہ","Al-Baqarah",40],[3,"آل عمران","Aal-e-Imran",20],[4,"النساء","An-Nisa",24],
+      [5,"المائدہ","Al-Ma'idah",16],[6,"الانعام","Al-An'am",20],[7,"الاعراف","Al-A'raf",24],[8,"الانفال","Al-Anfal",10],
+      [9,"التوبہ","At-Tawbah",16],[10,"یونس","Yunus",11],[11,"ہود","Hud",10],[12,"یوسف","Yusuf",12],
+      [13,"الرعد","Ar-Ra'd",6],[14,"ابراہیم","Ibrahim",7],[15,"الحجر","Al-Hijr",6],[16,"النحل","An-Nahl",16],
+      [17,"بنی اسرائیل","Al-Isra",12],[18,"الکہف","Al-Kahf",12],[19,"مریم","Maryam",6],[20,"طٰہٰ","Ta-Ha",8],
+      [21,"الانبیاء","Al-Anbiya",7],[22,"الحج","Al-Hajj",10],[23,"المؤمنون","Al-Mu'minun",6],[24,"النور","An-Nur",9],
+      [25,"الفرقان","Al-Furqan",6],[26,"الشعراء","Ash-Shu'ara",11],[27,"النمل","An-Naml",7],[28,"القصص","Al-Qasas",9],
+      [29,"العنکبوت","Al-Ankabut",7],[30,"الروم","Ar-Rum",6],[31,"لقمان","Luqman",4],[32,"السجدہ","As-Sajdah",3],
+      [33,"الاحزاب","Al-Ahzab",9],[34,"سبا","Saba",6],[35,"فاطر","Fatir",5],[36,"یٰسٓ","Ya-Sin",5],
+      [37,"الصافات","As-Saffat",5],[38,"صٓ","Sad",5],[39,"الزمر","Az-Zumar",8],[40,"المؤمن","Ghafir",9],
+      [41,"حٰم السجدہ","Fussilat",6],[42,"الشوریٰ","Ash-Shura",5],[43,"الزخرف","Az-Zukhruf",7],[44,"الدخان","Ad-Dukhan",3],
+      [45,"الجاثیہ","Al-Jathiyah",4],[46,"الاحقاف","Al-Ahqaf",4],[47,"محمد","Muhammad",4],[48,"الفتح","Al-Fath",4],
+      [49,"الحجرات","Al-Hujurat",2],[50,"قٓ","Qaf",3],[51,"الذاریات","Adh-Dhariyat",3],[52,"الطور","At-Tur",2],
+      [53,"النجم","An-Najm",3],[54,"القمر","Al-Qamar",3],[55,"الرحمٰن","Ar-Rahman",3],[56,"الواقعہ","Al-Waqi'ah",3],
+      [57,"الحدید","Al-Hadid",4],[58,"المجادلہ","Al-Mujadila",3],[59,"الحشر","Al-Hashr",3],[60,"الممتحنہ","Al-Mumtahanah",2],
+      [61,"الصف","As-Saff",2],[62,"الجمعہ","Al-Jumu'ah",2],[63,"المنافقون","Al-Munafiqun",2],[64,"التغابن","At-Taghabun",2],
+      [65,"الطلاق","At-Talaq",2],[66,"التحریم","At-Tahrim",2],[67,"الملک","Al-Mulk",2],[68,"القلم","Al-Qalam",2],
+      [69,"الحاقہ","Al-Haqqah",2],[70,"المعارج","Al-Ma'arij",2],[71,"نوح","Nuh",2],[72,"الجن","Al-Jinn",2],
+      [73,"المزمل","Al-Muzzammil",2],[74,"المدثر","Al-Muddaththir",2],[75,"القیامہ","Al-Qiyamah",2],[76,"الدہر","Al-Insan",2],
+      [77,"المرسلات","Al-Mursalat",2],[78,"النبا","An-Naba",2],[79,"النازعات","An-Nazi'at",2],[80,"عبس","Abasa",1],
+      [81,"التکویر","At-Takwir",1],[82,"الانفطار","Al-Infitar",1],[83,"المطففین","Al-Mutaffifin",1],[84,"الانشقاق","Al-Inshiqaq",1],
+      [85,"البروج","Al-Buruj",1],[86,"الطارق","At-Tariq",1],[87,"الاعلیٰ","Al-A'la",1],[88,"الغاشیہ","Al-Ghashiyah",1],
+      [89,"الفجر","Al-Fajr",1],[90,"البلد","Al-Balad",1],[91,"الشمس","Ash-Shams",1],[92,"اللیل","Al-Layl",1],
+      [93,"الضحیٰ","Ad-Duha",1],[94,"الم نشرح","Ash-Sharh",1],[95,"التین","At-Tin",1],[96,"العلق","Al-Alaq",1],
+      [97,"القدر","Al-Qadr",1],[98,"البینہ","Al-Bayyinah",1],[99,"الزلزال","Az-Zalzalah",1],[100,"العادیات","Al-Adiyat",1],
+      [101,"القارعہ","Al-Qari'ah",1],[102,"التکاثر","At-Takathur",1],[103,"العصر","Al-Asr",1],[104,"الہمزہ","Al-Humazah",1],
+      [105,"الفیل","Al-Fil",1],[106,"قریش","Quraysh",1],[107,"الماعون","Al-Ma'un",1],[108,"الکوثر","Al-Kawthar",1],
+      [109,"الکافرون","Al-Kafirun",1],[110,"النصر","An-Nasr",1],[111,"اللہب","Al-Masad",1],[112,"الاخلاص","Al-Ikhlas",1],
+      [113,"الفلق","Al-Falaq",1],[114,"الناس","An-Nas",1]
+    ];
+
+    const siparahsMeta = [
+      [1,"الٓمّٓ",1,17,[[1,"پہلا ربع (ربع اول)","Al-Fatihah 1:1 – Al-Baqarah 2:46",1,5],[2,"دوسرا ربع (نصف)","Al-Baqarah 2:47 – 2:74",6,9],[3,"تیسرا ربع (ربع ثالث)","Al-Baqarah 2:75 – 2:112",10,13],[4,"چوتھا ربع (مکمل)","Al-Baqarah 2:113 – 2:141",14,17]]],
+      [2,"سَيَقُولُ",18,33,[[1,"پہلا ربع (ربع اول)","Al-Baqarah 2:142 – 2:176",18,22],[2,"دوسرا ربع (نصف)","Al-Baqarah 2:177 – 2:202",23,25],[3,"تیسرا ربع (ربع ثالث)","Al-Baqarah 2:203 – 2:232",26,29],[4,"چوتھا ربع (مکمل)","Al-Baqarah 2:233 – 2:252",30,33]]],
+      [3,"تِلْكَ الرُّسُلُ",34,50,[[1,"پہلا ربع (ربع اول)","رکوع ۳۴–۳۷",34,37],[2,"دوسرا ربع (نصف)","رکوع ۳۸–۴۱",38,41],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۲–۴۵",42,45],[4,"چوتھا ربع (مکمل)","رکوع ۴۶–۵۰",46,50]]],
+      [4,"لَنْ تَنَالُوا",51,68,[[1,"پہلا ربع (ربع اول)","رکوع ۵۱–۵۴",51,54],[2,"دوسرا ربع (نصف)","رکوع ۵۵–۵۸",55,58],[3,"تیسرا ربع (ربع ثالث)","رکوع ۵۹–۶۲",59,62],[4,"چوتھا ربع (مکمل)","رکوع ۶۳–۶۸",63,68]]],
+      [5,"وَالْمُحْصَنَاتُ",69,87,[[1,"پہلا ربع (ربع اول)","رکوع ۶۹–۷۲",69,72],[2,"دوسرا ربع (نصف)","رکوع ۷۳–۷۶",73,76],[3,"تیسرا ربع (ربع ثالث)","رکوع ۷۷–۸۰",77,80],[4,"چوتھا ربع (مکمل)","رکوع ۸۱–۸۷",81,87]]],
+      [6,"لَا يُحِبُّ اللّٰهُ",88,105,[[1,"پہلا ربع (ربع اول)","رکوع ۸۸–۹۱",88,91],[2,"دوسرا ربع (نصف)","رکوع ۹۲–۹۵",92,95],[3,"تیسرا ربع (ربع ثالث)","رکوع ۹۶–۹۹",96,99],[4,"چوتھا ربع (مکمل)","رکوع ۱۰۰–۱۰۵",100,105]]],
+      [7,"وَإِذَا سَمِعُوا",106,123,[[1,"پہلا ربع (ربع اول)","رکوع ۱۰۶–۱۰۹",106,109],[2,"دوسرا ربع (نصف)","رکوع ۱۱۰–۱۱۳",110,113],[3,"تیسرا ربع (ربع ثالث)","رکوع ۱۱۴–۱۱۷",114,117],[4,"چوتھا ربع (مکمل)","رکوع ۱۱۸–۱۲۳",118,123]]],
+      [8,"وَلَوْ أَنَّنَا",124,141,[[1,"پہلا ربع (ربع اول)","رکوع ۱۲۴–۱۲۷",124,127],[2,"دوسرا ربع (نصف)","رکوع ۱۲۸–۱۳۱",128,131],[3,"تیسرا ربع (ربع ثالث)","رکوع ۱۳۲–۱۳۵",132,135],[4,"چوتھا ربع (مکمل)","رکوع ۱۳۶–۱۴۱",136,141]]],
+      [9,"قَالَ الْمَلَأُ",142,160,[[1,"پہلا ربع (ربع اول)","رکوع ۱۴۲–۱۴۵",142,145],[2,"دوسرا ربع (نصف)","رکوع ۱۴۶–۱۴۹",146,149],[3,"تیسرا ربع (ربع ثالث)","رکوع ۱۵۰–۱۵۳",150,153],[4,"چوتھا ربع (مکمل)","رکوع ۱۵۴–۱۶۰",154,160]]],
+      [10,"وَاعْلَمُوا",161,178,[[1,"پہلا ربع (ربع اول)","رکوع ۱۶۱–۱۶۴",161,164],[2,"دوسرا ربع (نصف)","رکوع ۱۶۵–۱۶۸",165,168],[3,"تیسرا ربع (ربع ثالث)","رکوع ۱۶۹–۱۷۲",169,172],[4,"چوتھا ربع (مکمل)","رکوع ۱۷۳–۱۷۸",173,178]]],
+      [11,"يَعْتَذِرُونَ",179,197,[[1,"پہلا ربع (ربع اول)","رکوع ۱۷۹–۱۸۲",179,182],[2,"دوسرا ربع (نصف)","رکوع ۱۸۳–۱۸۶",183,186],[3,"تیسرا ربع (ربع ثالث)","رکوع ۱۸۷–۱۹۰",187,190],[4,"چوتھا ربع (مکمل)","رکوع ۱۹۱–۱۹۷",191,197]]],
+      [12,"وَمَا مِنْ دَابَّةٍ",198,215,[[1,"پہلا ربع (ربع اول)","رکوع ۱۹۸–۲۰۱",198,201],[2,"دوسرا ربع (نصف)","رکوع ۲۰۲–۲۰۵",202,205],[3,"تیسرا ربع (ربع ثالث)","رکوع ۲۰۶–۲۰۹",206,209],[4,"چوتھا ربع (مکمل)","رکوع ۲۱۰–۲۱۵",210,215]]],
+      [13,"وَمَا أُبَرِّئُ",216,234,[[1,"پہلا ربع (ربع اول)","رکوع ۲۱۶–۲۱۹",216,219],[2,"دوسرا ربع (نصف)","رکوع ۲۲۰–۲۲۳",220,223],[3,"تیسرا ربع (ربع ثالث)","رکوع ۲۲۴–۲۲۷",224,227],[4,"چوتھا ربع (مکمل)","رکوع ۲۲۸–۲۳۴",228,234]]],
+      [14,"رُبَمَا",235,253,[[1,"پہلا ربع (ربع اول)","رکوع ۲۳۵–۲۳۸",235,238],[2,"دوسرا ربع (نصف)","رکوع ۲۳۹–۲۴۲",239,242],[3,"تیسرا ربع (ربع ثالث)","رکوع ۲۴۳–۲۴۶",243,246],[4,"چوتھا ربع (مکمل)","رکوع ۲۴۷–۲۵۳",247,253]]],
+      [15,"سُبْحَانَ الَّذِي",254,273,[[1,"پہلا ربع (ربع اول)","رکوع ۲۵۴–۲۵۸",254,258],[2,"دوسرا ربع (نصف)","رکوع ۲۵۹–۲۶۳",259,263],[3,"تیسرا ربع (ربع ثالث)","رکوع ۲۶۴–۲۶۸",264,268],[4,"چوتھا ربع (مکمل)","رکوع ۲۶۹–۲۷۳",269,273]]],
+      [16,"قَالَ أَلَمْ",274,293,[[1,"پہلا ربع (ربع اول)","رکوع ۲۷۴–۲۷۸",274,278],[2,"دوسرا ربع (نصف)","رکوع ۲۷۹–۲۸۳",279,283],[3,"تیسرا ربع (ربع ثالث)","رکوع ۲۸۴–۲۸۸",284,288],[4,"چوتھا ربع (مکمل)","رکوع ۲۸۹–۲۹۳",289,293]]],
+      [17,"اقْتَرَبَ",294,311,[[1,"پہلا ربع (ربع اول)","رکوع ۲۹۴–۲۹۷",294,297],[2,"دوسرا ربع (نصف)","رکوع ۲۹۸–۳۰۱",298,301],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۰۲–۳۰۵",302,305],[4,"چوتھا ربع (مکمل)","رکوع ۳۰۶–۳۱۱",306,311]]],
+      [18,"قَدْ أَفْلَحَ",312,330,[[1,"پہلا ربع (ربع اول)","رکوع ۳۱۲–۳۱۵",312,315],[2,"دوسرا ربع (نصف)","رکوع ۳۱۶–۳۱۹",316,319],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۲۰–۳۲۳",320,323],[4,"چوتھا ربع (مکمل)","رکوع ۳۲۴–۳۳۰",324,330]]],
+      [19,"وَقَالَ الَّذِينَ",331,350,[[1,"پہلا ربع (ربع اول)","رکوع ۳۳۱–۳۳۵",331,335],[2,"دوسرا ربع (نصف)","رکوع ۳۳۶–۳۴۰",336,340],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۴۱–۳۴۵",341,345],[4,"چوتھا ربع (مکمل)","رکوع ۳۴۶–۳۵۰",346,350]]],
+      [20,"أَمَّنْ خَلَقَ",351,369,[[1,"پہلا ربع (ربع اول)","رکوع ۳۵۱–۳۵۴",351,354],[2,"دوسرا ربع (نصف)","رکوع ۳۵۵–۳۵۸",355,358],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۵۹–۳۶۲",359,362],[4,"چوتھا ربع (مکمل)","رکوع ۳۶۳–۳۶۹",363,369]]],
+      [21,"اتْلُ مَا أُوحِيَ",370,388,[[1,"پہلا ربع (ربع اول)","رکوع ۳۷۰–۳۷۳",370,373],[2,"دوسرا ربع (نصف)","رکوع ۳۷۴–۳۷۷",374,377],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۷۸–۳۸۱",378,381],[4,"چوتھا ربع (مکمل)","رکوع ۳۸۲–۳۸۸",382,388]]],
+      [22,"وَمَنْ يَقْنُتْ",389,407,[[1,"پہلا ربع (ربع اول)","رکوع ۳۸۹–۳۹۲",389,392],[2,"دوسرا ربع (نصف)","رکوع ۳۹۳–۳۹۶",393,396],[3,"تیسرا ربع (ربع ثالث)","رکوع ۳۹۷–۴۰۰",397,400],[4,"چوتھا ربع (مکمل)","رکوع ۴۰۱–۴۰۷",401,407]]],
+      [23,"وَمَا لِيَ",408,427,[[1,"پہلا ربع (ربع اول)","رکوع ۴۰۸–۴۱۲",408,412],[2,"دوسرا ربع (نصف)","رکوع ۴۱۳–۴۱۷",413,417],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۱۸–۴۲۲",418,422],[4,"چوتھا ربع (مکمل)","رکوع ۴۲۳–۴۲۷",423,427]]],
+      [24,"فَمَنْ أَظْلَمُ",428,446,[[1,"پہلا ربع (ربع اول)","رکوع ۴۲۸–۴۳۱",428,431],[2,"دوسرا ربع (نصف)","رکوع ۴۳۲–۴۳۵",432,435],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۳۶–۴۳۹",436,439],[4,"چوتھا ربع (مکمل)","رکوع ۴۴۰–۴۴۶",440,446]]],
+      [25,"إِلَيْهِ يُرَدُّ",447,466,[[1,"پہلا ربع (ربع اول)","رکوع ۴۴۷–۴۵۱",447,451],[2,"دوسرا ربع (نصف)","رکوع ۴۵۲–۴۵۶",452,456],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۵۷–۴۶۱",457,461],[4,"چوتھا ربع (مکمل)","رکوع ۴۶۲–۴۶۶",462,466]]],
+      [26,"حٰمٓ",467,486,[[1,"پہلا ربع (ربع اول)","رکوع ۴۶۷–۴۷۱",467,471],[2,"دوسرا ربع (نصف)","رکوع ۴۷۲–۴۷۶",472,476],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۷۷–۴۸۱",477,481],[4,"چوتھا ربع (مکمل)","رکوع ۴۸۲–۴۸۶",482,486]]],
+      [27,"قَالَ فَمَا خَطْبُكُمْ",487,506,[[1,"پہلا ربع (ربع اول)","رکوع ۴۸۷–۴۹۱",487,491],[2,"دوسرا ربع (نصف)","رکوع ۴۹۲–۴۹۶",492,496],[3,"تیسرا ربع (ربع ثالث)","رکوع ۴۹۷–۵۰۱",497,501],[4,"چوتھا ربع (مکمل)","رکوع ۵۰۲–۵۰۶",502,506]]],
+      [28,"قَدْ سَمِعَ اللّٰهُ",507,526,[[1,"پہلا ربع (ربع اول)","رکوع ۵۰۷–۵۱۱",507,511],[2,"دوسرا ربع (نصف)","رکوع ۵۱۲–۵۱۶",512,516],[3,"تیسرا ربع (ربع ثالث)","رکوع ۵۱۷–۵۲۱",517,521],[4,"چوتھا ربع (مکمل)","رکوع ۵۲۲–۵۲۶",522,526]]],
+      [29,"تَبَارَكَ الَّذِي",527,542,[[1,"پہلا ربع (ربع اول)","رکوع ۵۲۷–۵۳۰",527,530],[2,"دوسرا ربع (نصف)","رکوع ۵۳۱–۵۳۴",531,534],[3,"تیسرا ربع (ربع ثالث)","رکوع ۵۳۵–۵۳۸",535,538],[4,"چوتھا ربع (مکمل)","رکوع ۵۳۹–۵۴۲",539,542]]],
+      [30,"عَمَّ يَتَسَاءَلُونَ",543,558,[[1,"پہلا ربع (ربع اول)","رکوع ۵۴۳–۵۴۶",543,546],[2,"دوسرا ربع (نصف)","رکوع ۵۴۷–۵۵۰",547,550],[3,"تیسرا ربع (ربع ثالث)","رکوع ۵۵۱–۵۵۴",551,554],[4,"چوتھا ربع (مکمل)","رکوع ۵۵۵–۵۵۸",555,558]]]
+    ];
+
+    // Build lookup map of all 558 Mushaf Rukus
+    const allRukusMap = {};
+    let mCounter = 1;
+    surahsMeta.forEach(([sNum, sUr, sEn, rCount]) => {
+      for (let r = 1; r <= rCount; r++) {
+        const sipObj = siparahsMeta.find(sp => mCounter >= sp[2] && mCounter <= sp[3]);
+        const sNumSip = sipObj ? sipObj[0] : 30;
+        const det = detailedRukus.find(d => d.mushaf === mCounter);
+        if (det) {
+          allRukusMap[mCounter] = det;
+        } else {
+          allRukusMap[mCounter] = {
+            mushaf: mCounter,
+            surahNum: sNum,
+            surahUr: sUr,
+            rukuInSurah: r,
+            siparah: sNumSip,
+            title: "سورۃ " + sUr + " — رکوع " + toUrduDigits(r) + " (مصحف رکوع " + toUrduDigits(mCounter) + ")",
+            range: "",
+            file: "Quran_Study_Log_Siparah" + sNumSip + "_R" + (mCounter - 1) + "_ur.html"
+          };
+        }
+        mCounter++;
+      }
     });
-  }
-  return qs;
-}
 
-function renderSiparahView() {
-  const container = document.getElementById("siparah-view");
-  let html = "";
-  siparahData.forEach(sp => {
-    const padNum = String(sp.num).padStart(2, "0");
-    const summaryFile = `Quran_Study_Log_Siparah-${padNum}-summary_ur.html`;
-    const summaryDone = (progress.completedSummaries || []).includes(sp.num);
-    const isOpen = sp.num <= 2 ? "open" : "";
-    const quarters = buildQuartersForSiparah(sp);
+    function isRukuUnlocked(mushafRuku) {
+      if (mushafRuku === 1) return maxRuku >= 1;
+      return (mushafRuku - 1) <= maxRuku;
+    }
 
-    html += `
-      <div class="siparah-card ${isOpen}" data-search="سپارہ ${toUrduDigits(sp.num)} ${sp.ar}">
-        <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
-          <div class="card-title-group">
-            <h2>▾ سپارہ ${toUrduDigits(sp.num)}: <span dir="rtl" lang="ar">${sp.ar}</span></h2>
-            <div class="card-meta">${sp.range}</div>
-          </div>
-          <div class="card-actions" onclick="event.stopPropagation()">
-            <a href="${summaryFile}" class="summary-pill ${summaryDone ? '' : 'locked'}">
-              سپارہ ${toUrduDigits(sp.num)} کا مکمل خلاصہ ←
-            </a>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="summary-banner">
-            <span>اس سپارے کا جامع موضوعاتی خلاصہ اور منتخب اسباق:</span>
-            <a href="${summaryFile}" class="summary-pill ${summaryDone ? '' : 'locked'}">
-              سپارہ ${toUrduDigits(sp.num)} کا مکمل خلاصہ ←
-            </a>
-          </div>
-    `;
+    function renderRukuRow(rObj, showSiparahTag = false) {
+      const unlocked = isRukuUnlocked(rObj.mushaf);
+      const label = rObj.mushaf === 1
+        ? rObj.title + " (" + rObj.range + ")"
+        : (rObj.range
+            ? rObj.surahUr + " — رکوع " + toUrduDigits(rObj.rukuInSurah) + ": " + rObj.title + " (" + rObj.range + ")"
+            : rObj.title);
+      const sipSuffix = showSiparahTag ? " — [سپارہ " + toUrduDigits(rObj.siparah) + "]" : "";
+      const statusHtml = unlocked
+        ? '<span class="status-pill status-completed">مکمل ✓</span>'
+        : '<span class="status-pill status-upcoming">زیرِ مطالعہ</span>';
 
-    quarters.forEach(qObj => {
-      const qKey = `${sp.num}-${qObj.q}`;
-      const qDone = (progress.completedQuarters || []).includes(qKey);
-      const qFile = `Quran_Study_Log_Siparah${sp.num}_Q${qObj.q}_ur.html`;
-
-      html += `
-        <div class="quarter-block">
-          <div class="quarter-header">
-            <div>
-              <span class="quarter-title">${qObj.name}</span>
-              <span class="card-meta" style="margin-right:10px;">${qObj.verseRange}</span>
-            </div>
-            <a href="${qFile}" class="quarter-link ${qDone ? '' : 'locked'}">
-              ${qDone ? 'مکمل شدہ ربع کھولیں ←' : 'زیرِ مطالعہ ربع'}
-            </a>
-          </div>
-          <ul class="ruku-list">
+      return `
+        <a href="${rObj.file}" class="ruku-item ${unlocked ? '' : 'upcoming'}">
+          <span>${label}${sipSuffix}</span>
+          ${statusHtml}
+        </a>
       `;
+    }
 
-      qObj.rukus.forEach(mRuku => {
-        const info = mushafRukuMap[mRuku];
-        const done = isRukuCompleted(mRuku);
-        html += `
-          <li class="ruku-item ${done ? '' : 'locked'}" data-search="${info.title} ${info.surahEn}">
-            <a href="${info.file}" class="ruku-link">${info.title}</a>
-            <span class="status-badge ${done ? 'status-completed' : 'status-upcoming'}">
-              ${done ? 'مکمل ✓' : 'زیرِ مطالعہ'}
-            </span>
-          </li>
+    // Render Siparah-Wise View with Collapsible Quarters (Rub')
+    const siparahViewEl = document.getElementById("siparah-view");
+    let siparahHtml = "";
+
+    siparahsMeta.forEach(([sNum, sAr, startM, endM, quarters]) => {
+      const sumUnlocked = completedSummaries.has(sNum);
+      const sumFile = "Quran_Study_Log_Siparah" + sNum + "_Summary_ur.html";
+      const isSiparahOpen = sNum === 2 ? "open" : "";
+
+      let quartersHtml = "";
+      quarters.forEach(([qNum, qTitle, qRange, qStartM, qEndM]) => {
+        const qKey = sNum + "-" + qNum;
+        const qUnlocked = completedQuarters.has(qKey);
+        const qFile = "Quran_Study_Log_Siparah" + sNum + "_Q" + qNum + "_ur.html";
+        const isQuarterOpen = (sNum === 2 && qNum === 1) ? "open" : "";
+
+        let rukuItemsHtml = "";
+        for (let m = qStartM; m <= qEndM; m++) {
+          if (allRukusMap[m]) {
+            rukuItemsHtml += renderRukuRow(allRukusMap[m], false);
+          }
+        }
+
+        quartersHtml += `
+          <details class="quarter-card" ${isQuarterOpen}>
+            <summary>
+              <div>
+                <span class="chevron">◀</span>
+                <span class="quarter-title">${qTitle}</span>
+                <span class="quarter-range">${qRange}</span>
+              </div>
+              <div class="quarter-actions">
+                <a href="${qFile}" class="quarter-link ${qUnlocked ? '' : 'upcoming'}" onclick="event.stopPropagation()">ربع کھولیں ←</a>
+              </div>
+            </summary>
+            <div class="ruku-list">
+              ${rukuItemsHtml}
+            </div>
+          </details>
         `;
       });
 
-      html += `</ul></div>`;
-    });
-
-    html += `</div></div>`;
-  });
-  container.innerHTML = html;
-}
-
-function renderSurahView() {
-  const container = document.getElementById("surah-view");
-  let html = "";
-  let mCounter = 1;
-  surahs.forEach(s => {
-    const startM = mCounter;
-    const endM = mCounter + s.rukus - 1;
-    const isOpen = s.num <= 2 ? "open" : "";
-    html += `
-      <div class="surah-card ${isOpen}" data-search="سورۃ ${s.ar} ${s.en} ${toUrduDigits(s.num)}">
-        <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
-          <div class="card-title-group">
-            <h2>▾ ${toUrduDigits(s.num)}. سورۃ ${s.ar} (${s.en})</h2>
-            <div class="card-meta">کل رکوع: ${toUrduDigits(s.rukus)} • مصحف رکوع ${toUrduDigits(startM)} تا ${toUrduDigits(endM)}</div>
+      siparahHtml += `
+        <details class="siparah-card" ${isSiparahOpen}>
+          <summary>
+            <div class="siparah-title-wrap">
+              <span class="chevron">◀</span>
+              <span class="siparah-name">سپارہ ${toUrduDigits(sNum)}: <span dir="rtl" lang="ar">${sAr}</span></span>
+            </div>
+            <span class="siparah-meta">مصحف رکوع ${toUrduDigits(startM)} تا ${toUrduDigits(endM)}</span>
+          </summary>
+          <div class="siparah-body">
+            <div class="summary-banner ${sumUnlocked ? '' : 'upcoming'}">
+              <span>اس سپارے کا جامع موضوعاتی خلاصہ اور منتخب اسباق:</span>
+              <a href="${sumFile}" class="summary-link">سپارہ ${toUrduDigits(sNum)} کا مکمل خلاصہ ←</a>
+            </div>
+            ${quartersHtml}
           </div>
-        </div>
-        <div class="card-body">
-          <ul class="ruku-list">
-    `;
-    for (let r = 1; r <= s.rukus; r++) {
-      const info = mushafRukuMap[mCounter];
-      const done = isRukuCompleted(mCounter);
-      html += `
-        <li class="ruku-item ${done ? '' : 'locked'}" data-search="${info.title} ${s.en}">
-          <a href="${info.file}" class="ruku-link">${info.title} — [سپارہ ${toUrduDigits(info.siparahNum)}]</a>
-          <span class="status-badge ${done ? 'status-completed' : 'status-upcoming'}">
-            ${done ? 'مکمل ✓' : 'زیرِ مطالعہ'}
-          </span>
-        </li>
+        </details>
       `;
-      mCounter++;
+    });
+    siparahViewEl.innerHTML = siparahHtml;
+
+    // Render Surah-Wise View
+    const surahViewEl = document.getElementById("surah-view");
+    let surahHtml = "";
+    let mCursor = 1;
+
+    surahsMeta.forEach(([sNum, sUr, sEn, rCount]) => {
+      const startM = mCursor;
+      const endM = mCursor + rCount - 1;
+      const isSurahOpen = sNum === 2 ? "open" : "";
+      let rukuRows = "";
+
+      for (let m = startM; m <= endM; m++) {
+        if (allRukusMap[m]) {
+          rukuRows += renderRukuRow(allRukusMap[m], true);
+        }
+      }
+
+      surahHtml += `
+        <details class="siparah-card" ${isSurahOpen}>
+          <summary>
+            <div class="siparah-title-wrap">
+              <span class="chevron">◀</span>
+              <span class="siparah-name">${toUrduDigits(sNum)}. سورۃ ${sUr} (${sEn})</span>
+            </div>
+            <span class="siparah-meta">کل رکوع: ${toUrduDigits(rCount)} • مصحف رکوع ${toUrduDigits(startM)} تا ${toUrduDigits(endM)}</span>
+          </summary>
+          <div class="siparah-body">
+            <div class="ruku-list">
+              ${rukuRows}
+            </div>
+          </div>
+        </details>
+      `;
+      mCursor += rCount;
+    });
+    surahViewEl.innerHTML = surahHtml;
+
+    function switchView(viewName) {
+      const sipBtn = document.getElementById("btn-siparah-view");
+      const surBtn = document.getElementById("btn-surah-view");
+      if (viewName === "siparah") {
+        siparahViewEl.classList.remove("hidden");
+        surahViewEl.classList.add("hidden");
+        sipBtn.classList.add("active");
+        surBtn.classList.remove("active");
+      } else {
+        surahViewEl.classList.remove("hidden");
+        siparahViewEl.classList.add("hidden");
+        surBtn.classList.add("active");
+        sipBtn.classList.remove("active");
+      }
     }
-    html += `</ul></div></div>`;
-  });
-  container.innerHTML = html;
-}
-
-function switchView(view) {
-  const siparahView = document.getElementById("siparah-view");
-  const surahView = document.getElementById("surah-view");
-  const tabSiparah = document.getElementById("tab-siparah");
-  const tabSurah = document.getElementById("tab-surah");
-  if (view === "siparah") {
-    siparahView.classList.remove("hidden-section");
-    surahView.classList.add("hidden-section");
-    tabSiparah.classList.add("active");
-    tabSurah.classList.remove("active");
-  } else {
-    surahView.classList.remove("hidden-section");
-    siparahView.classList.add("hidden-section");
-    tabSurah.classList.add("active");
-    tabSiparah.classList.remove("active");
-  }
-}
-
-function filterArchive() {
-  const q = document.getElementById("search-input").value.trim().toLowerCase();
-  document.querySelectorAll(".siparah-card, .surah-card").forEach(card => {
-    const text = card.innerText.toLowerCase();
-    if (!q || text.includes(q)) {
-      card.style.display = "";
-      if (q) card.classList.add("open");
-    } else {
-      card.style.display = "none";
-    }
-  });
-}
-
-document.getElementById("completed-count-text").textContent = `${toUrduDigits(progress.maxCompletedRuku)} / ۵۵۸`;
-document.getElementById("completed-quarters-text").textContent = `${toUrduDigits((progress.completedQuarters || []).length)} / ۱۲۰`;
-const latestInfo = mushafRukuMap[progress.maxCompletedRuku + 1];
-if (latestInfo) {
-  document.getElementById("latest-badge").textContent = `تازہ ترین: سپارہ ${toUrduDigits(latestInfo.siparahNum)} رکوع ${toUrduDigits(latestInfo.studyNum)}`;
-}
-
-renderSiparahView();
-renderSurahView();
-</script>
+  </script>
 </body>
 </html>
