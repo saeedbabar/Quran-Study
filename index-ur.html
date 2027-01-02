@@ -3,599 +3,490 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مطالعۂ قرآن و سنت — مرکزی فہرست (عرفانُ القرآن تقسیم)</title>
+  <title>ذخیرۂ مطالعۂ قرآن و سنت — مرکزی فہرست</title>
   <link rel="stylesheet" href="quran-study.css" />
+  <script src="study-progress.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
-
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-card: #FFFDF9;
+      --emerald-deep: #143D30;
+      --emerald-mid: #1B4D3E;
+      --gold-accent: #C59B27;
+      --gold-soft: #F4D078;
+      --text-main: #1E2421;
+      --text-muted: #5A6560;
+      --border-subtle: rgba(197, 155, 39, 0.35);
+    }
     body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
       font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
-      background-color: #FAF7F0;
-      color: #1F2924;
-      line-height: 2.15;
       margin: 0;
       padding: 0;
+      line-height: 2.15;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .top-bar {
-      background: linear-gradient(135deg, #11362A 0%, #1B4D3E 100%);
+    .archive-header {
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
       color: #FFFFFF;
-      padding: 0.75rem 1.5rem;
-      border-bottom: 3px solid #C59B27;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .top-bar .badge-latest {
-      background: rgba(197, 155, 39, 0.22);
-      border: 1px solid #E5C158;
-      color: #FDF3D0;
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .top-bar .lang-switch {
-      background: #C59B27;
-      color: #11362A;
-      text-decoration: none;
-      padding: 0.25rem 1rem;
-      border-radius: 999px;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: background 0.2s ease;
-    }
-
-    .top-bar .lang-switch:hover {
-      background: #E5C158;
-    }
-
-    .hero-banner {
-      background: linear-gradient(160deg, #143D30 0%, #1F5746 100%);
-      color: #FFFFFF;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid var(--gold-accent);
       text-align: center;
-      padding: 2.25rem 1.5rem;
-      border-bottom: 4px solid #C59B27;
     }
-
-    .hero-banner .bismillah {
-      font-family: 'Amiri', serif;
-      font-size: 1.9rem;
-      color: #F4D078;
-      margin-bottom: 0.35rem;
-    }
-
-    .hero-banner h1 {
-      margin: 0.25rem 0;
+    .archive-header h1 {
+      margin: 0 0 0.35rem;
       font-size: 2.1rem;
-      color: #FFFFFF;
-      font-weight: 700;
+      color: var(--gold-soft);
     }
-
-    .hero-banner p {
-      margin: 0.5rem auto 0;
+    .archive-header p {
+      margin: 0 auto 1.1rem;
       max-width: 780px;
-      font-size: 1.2rem;
       color: #E6EFEA;
+      font-size: 1.2rem;
     }
-
+    .header-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge-latest {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold-soft);
+      padding: 0.25rem 1.1rem;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.25rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      background: var(--gold-accent);
+      color: var(--emerald-deep);
+      font-weight: bold;
+    }
+    .lang-pill {
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.3rem 1.1rem;
+      border-radius: 999px;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+    }
     .container {
-      max-width: 1120px;
-      margin: 1.75rem auto 3rem;
+      max-width: 1080px;
+      margin: 2rem auto;
       padding: 0 1.25rem;
     }
-
-    .controls-panel {
-      background: #FFFFFF;
-      border: 1px solid #E2D9C5;
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 3px 12px rgba(20, 61, 48, 0.06);
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 1rem;
-    }
-
-    .view-tabs {
-      display: flex;
-      gap: 0.6rem;
       flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
-      font-size: 1.15rem;
-      padding: 0.35rem 1.15rem;
-      border-radius: 8px;
-      border: 1px solid #1B4D3E;
-      background: #FAF7F0;
-      color: #1B4D3E;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: #1B4D3E;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .stats-summary {
-      font-size: 1.1rem;
-      color: #1B4D3E;
-      font-weight: 600;
-    }
-
-    .siparah-card {
-      background: #FFFFFF;
-      border: 1px solid #DFD5C0;
-      border-right: 5px solid #1B4D3E;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      padding: 1rem 1.25rem;
       border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .tab-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      padding: 0.35rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--emerald-mid);
+      background: transparent;
+      color: var(--emerald-deep);
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.12rem;
+    }
+    .tab-btn.active {
+      background: var(--emerald-deep);
+      color: var(--gold-soft);
+    }
+    .search-input {
+      padding: 0.4rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid #C8C2B6;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 1.1rem;
+    }
+    .siparah-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
       margin-bottom: 1.25rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 14px rgba(20, 61, 48, 0.05);
       overflow: hidden;
     }
-
     .siparah-card > summary {
       list-style: none;
       cursor: pointer;
-      padding: 1rem 1.35rem;
-      background: linear-gradient(90deg, #FBF8F1 0%, #F3ECE0 100%);
+      padding: 1rem 1.4rem;
+      background: linear-gradient(270deg, #F7F1E3 0%, #FFFDF9 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      border-bottom: 1px solid #E6DEC8;
+      font-weight: bold;
+      color: var(--emerald-deep);
+      font-size: 1.28rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
-
-    .siparah-card > summary::-webkit-details-marker {
-      display: none;
+    .siparah-body {
+      padding: 1.1rem 1.4rem;
     }
-
-    .siparah-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #143D30;
-    }
-
-    .siparah-title .arabic-name {
-      font-family: 'Amiri', serif;
-      color: #9A7418;
-      margin-right: 0.5rem;
-      font-size: 1.5rem;
-    }
-
-    .siparah-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .summary-pill {
-      display: inline-block;
-      padding: 0.2rem 0.85rem;
-      border-radius: 999px;
-      font-size: 1rem;
-      text-decoration: none;
-      border: 1px solid #C59B27;
-      background: #FFFDF6;
-      color: #7D5D0F;
-      font-weight: 600;
-    }
-
-    .summary-pill.unlocked:hover {
-      background: #C59B27;
-      color: #FFFFFF;
-    }
-
-    .summary-pill.locked {
-      opacity: 0.48;
-      pointer-events: none;
-      border-style: dashed;
-    }
-
-    .quarters-wrapper {
-      padding: 1rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
     .quarter-card {
-      background: #FCFBF7;
-      border: 1px solid #E5DEC9;
+      border: 1px solid rgba(20, 61, 48, 0.16);
       border-radius: 10px;
-      overflow: hidden;
+      margin-bottom: 0.85rem;
+      background: #FFFFFF;
     }
-
     .quarter-card > summary {
-      list-style: none;
       cursor: pointer;
       padding: 0.65rem 1rem;
-      background: #F5EFE2;
+      font-weight: bold;
+      color: var(--emerald-mid);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
+      background: #FAF8F2;
+      border-radius: 10px;
       font-size: 1.18rem;
-      font-weight: 700;
-      color: #1B4D3E;
     }
-
-    .quarter-card > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .quarter-card > summary::before {
-      content: "◀";
-      font-size: 0.85rem;
-      margin-left: 0.5rem;
-      color: #9A7418;
-      transition: transform 0.2s ease;
-    }
-
-    .quarter-card[open] > summary::before {
-      transform: rotate(-90deg);
-    }
-
-    .quarter-actions {
+    .quarter-links {
+      padding: 0.85rem 1rem;
       display: flex;
-      align-items: center;
-      gap: 0.65rem;
+      flex-direction: column;
+      gap: 0.55rem;
     }
-
-    .quarter-link {
-      font-size: 1rem;
-      padding: 0.15rem 0.75rem;
-      border-radius: 6px;
-      text-decoration: none;
-      background: #1B4D3E;
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .quarter-link:hover {
-      background: #11362A;
-    }
-
-    .quarter-link.locked {
-      background: #9CA8A3;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .ruku-list {
-      list-style: none;
-      margin: 0;
-      padding: 0.65rem 1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 0.65rem;
-    }
-
     .ruku-item {
-      border: 1px solid #E4DCC8;
-      border-radius: 8px;
-      background: #FFFFFF;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .ruku-item.unlocked:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(27, 77, 62, 0.1);
-      border-color: #1B4D3E;
-    }
-
-    .ruku-item.locked {
-      opacity: 0.46;
-      background: #F6F4EE;
-    }
-
-    .ruku-link {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.55rem 0.85rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid #E5DFD2;
       text-decoration: none;
-      color: #1F2924;
-      gap: 0.5rem;
+      color: var(--text-main);
+      background: #FFFDF9;
+      font-size: 1.16rem;
+      transition: all 0.18s ease;
     }
-
-    .ruku-item.locked .ruku-link {
+    .ruku-item.completed {
+      border-right: 4px solid var(--emerald-mid);
+    }
+    .ruku-item.completed:hover {
+      background: #F2ECE0;
+      border-color: var(--gold-accent);
+      transform: translateX(-3px);
+    }
+    .ruku-item.upcoming {
+      opacity: 0.52;
       pointer-events: none;
-      cursor: default;
+      background: #F5F3EE;
     }
-
-    .ruku-main {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ruku-heading {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #143D30;
-    }
-
-    .ruku-desc {
-      font-size: 1.02rem;
-      color: #4A5852;
-      line-height: 1.8;
-    }
-
-    .status-badge {
-      font-size: 0.95rem;
-      padding: 0.12rem 0.6rem;
+    .status-pill {
+      font-size: 0.98rem;
+      padding: 0.12rem 0.75rem;
       border-radius: 999px;
+      font-weight: bold;
       white-space: nowrap;
-      font-weight: 600;
     }
-
     .status-done {
-      background: #E3F3EC;
-      color: #14533B;
-      border: 1px solid #9BD3BA;
+      background: #E3F1EC;
+      color: var(--emerald-deep);
     }
-
-    .status-upcoming {
-      background: #EFECE4;
-      color: #6E7672;
-      border: 1px solid #D5CFC0;
+    .status-pending {
+      background: #ECE9E2;
+      color: var(--text-muted);
     }
-
+    .quarter-summary-link {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.35rem 1rem;
+      background: var(--emerald-deep);
+      color: var(--gold-soft);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: bold;
+      align-self: flex-start;
+    }
+    .quarter-summary-link.upcoming {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .surah-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .surah-box.upcoming {
+      opacity: 0.55;
+    }
     .hidden {
       display: none !important;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      background: #143D30;
-      color: #E6EFEA;
-      border-top: 3px solid #C59B27;
-      font-size: 1.08rem;
     }
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <span class="badge-latest" id="latestBadge">تازہ ترین: سپارہ ۲ رکوع ۲۲</span>
-    <a href="index.html" class="lang-switch" lang="en" dir="ltr">English Version</a>
-  </div>
-
-  <header class="hero-banner">
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <h1>ذاتی مطالعۂ قرآن و سنت کا علمی ذخیرہ</h1>
-    <p>عرفانُ القرآن کی ربع وار اور رکوع وار تقسیم کے مطابق روزانہ مطالعہ، تفسیری نکات، اور ذاتی اسباق کا منظم ریکارڈ</p>
+  <header class="archive-header">
+    <h1>ذخیرۂ مطالعۂ قرآن و سنت</h1>
+    <p>عرفانُ القرآن کی ربع وار تقسیم کے مطابق ذاتی تفسیری اسباق اور رکوع وار مطالعے کا اشاریہ</p>
+    <div class="header-controls">
+      <span class="badge-latest" id="latestBadge">تازہ ترین: سپارہ ۲ رکوع ۲۴</span>
+      <a href="Quran_Study_Log_Siparah2_R24_ur.html" class="nav-pill" id="latestLink">رکوع ۲۴ کھولیں &larr;</a>
+      <a href="Quran_Study_Log_Siparah1_Summary_ur.html" class="nav-pill">خلاصہ سپارہ ۱</a>
+      <a href="index.html" class="lang-pill" lang="en">English</a>
+    </div>
   </header>
 
   <main class="container">
-    <div class="controls-panel">
-      <div class="view-tabs">
-        <button class="tab-btn active" id="btnSiparahView" onclick="switchView('siparah')">سپارہ وار و ربع وار فہرست</button>
-        <button class="tab-btn" id="btnSurahView" onclick="switchView('surah')">سورت وار فہرست</button>
+    <div class="toolbar">
+      <div class="tab-group">
+        <button class="tab-btn active" id="btnSiparahView" onclick="switchView('siparah')">سپارہ اور ربع وار فہرست (۱ تا ۳۰)</button>
+        <button class="tab-btn" id="btnSurahView" onclick="switchView('surah')">سورت وار فہرست (۱ تا ۱۱۴)</button>
       </div>
-      <div class="stats-summary" id="progressStats">مکمل شدہ رکوع: ۲۲ • مکمل شدہ ربع: ۵</div>
+      <input type="text" id="searchBox" class="search-input" placeholder="رکوع، سورت یا موضوع تلاش کریں..." oninput="filterArchive()" />
     </div>
 
     <section id="siparahView"></section>
     <section id="surahView" class="hidden"></section>
   </main>
 
-  <footer>
-    مطالعۂ قرآن و سنت آرکائیو • ترتیب و تدوین برائے ذاتی علمی استفادہ
-  </footer>
-
-  <script src="study-progress.js"></script>
   <script>
-    const progressData = window.QURAN_STUDY_PROGRESS || {
-      maxCompletedRuku: 22,
-      completedQuarters: ["1-1", "1-2", "1-3", "1-4", "2-1"],
-      completedSummaries: [1]
+    const progressData = window.STUDY_PROGRESS || {};
+    const maxRuku = Math.max(24, Number(progressData.maxCompletedRuku || 24));
+    const completedQuarters = new Set(progressData.completedQuarters || ["1-1", "1-2", "1-3", "1-4", "2-1"]);
+
+    const toUrduDigits = (n) => String(n).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+    const rukuTitles = {
+      17: { title: "سورۃ البقرہ — رکوع ۱۷: تحویلِ قبلہ اور اُمّتِ وَسَط کا قیام (۲:۱۴۲–۱۴۷)" },
+      18: { title: "سورۃ البقرہ — رکوع ۱۸: استقبالِ قبلہ پر استقامت، ذکرِ الٰہی اور شکر گزاری (۲:۱۴۸–۱۵۲)" },
+      19: { title: "سورۃ البقرہ — رکوع ۱۹: آزمائشوں میں صبر و نماز، صفا و مروہ اور خالص توحید (۲:۱۵۳–۱۶۳)" },
+      20: { title: "سورۃ البقرہ — رکوع ۲۰: کائنات کی آٹھ نشانیاں، اللہ سے شدید محبت اور قیامت کے دن باہمی بیزاری (۲:۱۶۴–۱۶۷)" },
+      21: { title: "سورۃ البقرہ — رکوع ۲۱: حلال و پاکیزہ رزق، شیطان کے نقشِ قدم اور اندھی تقلید کی تردید (۲:۱۶۸–۱۷۶)" },
+      22: { title: "سورۃ البقرہ — رکوع ۲۲: آیۃ البِرّ (حقیقی نیکی)، قانونِ قصاص اور عادلانہ وصیت (۲:۱۷۷–۱۸۲)" },
+      23: { title: "سورۃ البقرہ — رکوع ۲۳: رمضان کے روزوں کی فرضیت، نزولِ قرآن، قبولیتِ دعا اور حلال مال (۲:۱۸۳–۱۸۸)" },
+      24: { title: "سورۃ البقرہ — رکوع ۲۴: نئے چاند (اَہِلَّہ) کی حکمتیں، دفاعی جہاد کے اصول اور حج و عمرہ کے احکام (۲:۱۸۹–۱۹۶)" },
+      25: { title: "سورۃ البقرہ — رکوع ۲۵: مناسکِ حج کے آداب، جامع دعائیں اور منافقت سے تنبیہ (۲:۱۹۷–۲۱۰)" }
     };
 
-    const MAX_RUKU = progressData.maxCompletedRuku || 22;
-    const COMPLETED_QUARTERS = new Set(progressData.completedQuarters || ["1-1", "1-2", "1-3", "1-4", "2-1"]);
-    const COMPLETED_SUMMARIES = new Set(progressData.completedSummaries || [1]);
-
-    const RUKU_DETAILS = {
-      1:  { surah: 1, surahName: "سورۃ الفاتحہ", sRuku: 1, siparah: 1, q: 1, ayat: "۱:۱–۷", title: "سورۃ الفاتحہ — دعا، حمد و ثنا اور صراطِ مستقیم کی طلب", file: "Quran_Study_Log_Siparah1_R1_ur.html" },
-      2:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 1, siparah: 1, q: 1, ayat: "۲:۱–۷", title: "متقین کے اوصاف اور کافروں کے دلوں پر مہر", file: "Quran_Study_Log_Siparah1_R2_ur.html" },
-      3:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 2, siparah: 1, q: 1, ayat: "۲:۸–۲۰", title: "منافقین کی دو رخی اور ان کی دو جامع تمثیلیں", file: "Quran_Study_Log_Siparah1_R3_ur.html" },
-      4:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 3, siparah: 1, q: 1, ayat: "۲:۲۱–۲۹", title: "خالص توحید کی دعوت، قرآن کا چیلنج اور تخلیقِ کائنات", file: "Quran_Study_Log_Siparah1_R4_ur.html" },
-      5:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 4, siparah: 1, q: 2, ayat: "۲:۳۰–۳۹", title: "خلافتِ آدمؑ، فرشتوں کا سجدہ اور ابلیس کا تکبر", file: "Quran_Study_Log_Siparah1_R5_ur.html" },
-      6:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 5, siparah: 1, q: 2, ayat: "۲:۴۰–۴۶", title: "بنی اسرائیل کو عہدِ الٰہی کی یاددہانی، صبر اور نماز", file: "Quran_Study_Log_Siparah1_R6_ur.html" },
-      7:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 6, siparah: 1, q: 2, ayat: "۲:۴۷–۵۹", title: "فرعون سے نجات، تورات کی عطا اور من و سلویٰ کی نعمتیں", file: "Quran_Study_Log_Siparah1_R7_ur.html" },
-      8:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 7, siparah: 1, q: 2, ayat: "۲:۶۰–۶۱", title: "بارہ چشموں کا معجزہ اور ناشکری کی روش", file: "Quran_Study_Log_Siparah1_R8_ur.html" },
-      9:  { surah: 2, surahName: "سورۃ البقرہ", sRuku: 8, siparah: 1, q: 3, ayat: "۲:۶۲–۷۱", title: "نجات کا معیار اور گائے ذبح کرنے کے واقعے میں حیلہ جوئی", file: "Quran_Study_Log_Siparah1_R9_ur.html" },
-      10: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 9, siparah: 1, q: 3, ayat: "۲:۷۲–۸۲", title: "مقتول کا معجزانہ انکشاف اور دلوں کی سختی", file: "Quran_Study_Log_Siparah1_R10_ur.html" },
-      11: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 10, siparah: 1, q: 3, ayat: "۲:۸۳–۸۶", title: "میثاقِ بنی اسرائیل اور کتاب کے بعض حصے پر ایمان", file: "Quran_Study_Log_Siparah1_R11_ur.html" },
-      12: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 11, siparah: 1, q: 3, ayat: "۲:۸۷–۹۶", title: "انبیاء کی تکذیب، عناد اور دنیا کی شدید حرص", file: "Quran_Study_Log_Siparah1_R12_ur.html" },
-      13: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 12, siparah: 1, q: 4, ayat: "۲:۹۷–۱۰۳", title: "جبریلؑ سے عداوت، جادو کی مذمت اور ہاروت و ماروت", file: "Quran_Study_Log_Siparah1_R13_ur.html" },
-      14: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 13, siparah: 1, q: 4, ayat: "۲:۱۰۴–۱۱۲", title: "ادبِ نبوی ﷺ، نسخِ آیات اور خالص اسلام کی دعوت", file: "Quran_Study_Log_Siparah1_R14_ur.html" },
-      15: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 14, siparah: 1, q: 4, ayat: "۲:۱۱۳–۱۲۱", title: "مساجد کی آبادی، مشرق و مغرب کی ملکیت اور رضائے الٰہی", file: "Quran_Study_Log_Siparah1_R15_ur.html" },
-      16: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 15, siparah: 1, q: 4, ayat: "۲:۱۲۲–۱۲۹", title: "حضرت ابراہیمؑ کی آزمائشیں، تعمیرِ کعبہ اور دعائے بعثتِ رسول ﷺ", file: "Quran_Study_Log_Siparah1_R16_ur.html" },
-      17: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 16, siparah: 1, q: 4, ayat: "۲:۱۳۰–۱۴۱", title: "ملتِ ابراہیمیؑ، وصیتِ یعقوبؑ اور صبغۃ اللہ", file: "Quran_Study_Log_Siparah1_R17_ur.html" },
-      18: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 17, siparah: 2, q: 1, ayat: "۲:۱۴۲–۱۴۷", title: "تحویلِ قبلہ کی حکمت اور اُمّتِ وسط کا منصبِ شہادت", file: "Quran_Study_Log_Siparah2_R17_ur.html" },
-      19: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 18, siparah: 2, q: 1, ayat: "۲:۱۴۸–۱۵۲", title: "نیکیوں میں سبقت، کعبہ کی سمت اور ذکر و شکر کا حکم", file: "Quran_Study_Log_Siparah2_R18_ur.html" },
-      20: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 19, siparah: 2, q: 1, ayat: "۲:۱۵۳–۱۶۳", title: "صبر و نماز، حیاتِ شہداء، صفا و مروہ اور کتمانِ حق کی وعید", file: "Quran_Study_Log_Siparah2_R19_ur.html" },
-      21: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 20, siparah: 2, q: 1, ayat: "۲:۱۶۴–۱۶۷", title: "کائنات کی آٹھ نشانیاں، شدید محبتِ الٰہی اور قیامت کی بیزاری", file: "Quran_Study_Log_Siparah2_R20_ur.html" },
-      22: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 21, siparah: 2, q: 1, ayat: "۲:۱۶۸–۱۷۶", title: "حلال و پاکیزہ رزق، خطواتِ شیطان، اندھی تقلید اور حق چھپانے کی سزا", file: "Quran_Study_Log_Siparah2_R21_ur.html" },
-      23: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 22, siparah: 2, q: 2, ayat: "۲:۱۷۷–۱۸۲", title: "آیۃ البِرّ (حقیقی نیکی)، قصاص و دیت اور وصیت کے احکام", file: "Quran_Study_Log_Siparah2_R22_ur.html" },
-      24: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 23, siparah: 2, q: 2, ayat: "۲:۱۸۳–۱۸۸", title: "روزے کی فرضیت، نزولِ قرآن، قبولیتِ دعا اور ناحق مال کھانے کی ممانعت", file: "Quran_Study_Log_Siparah2_R23_ur.html" },
-      25: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 24, siparah: 2, q: 2, ayat: "۲:۱۸۹–۱۹۶", title: "نئے چاند کی حکمت، قتال فی سبیل اللہ اور حج و عمرہ کے احکام", file: "Quran_Study_Log_Siparah2_R24_ur.html" },
-      26: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 25, siparah: 2, q: 3, ayat: "۲:۱۹۷–۲۱۰", title: "حج کے مہینے، زادِ تقویٰ اور رَبَّنَا آتِنَا فِي الدُّنْيَا کی جامع دعا", file: "Quran_Study_Log_Siparah2_R25_ur.html" },
-      27: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 26, siparah: 2, q: 3, ayat: "۲:۲۱۱–۲۲۱", title: "انفاق فی سبیل اللہ، شرک کے بغیر نکاح اور فتنہ و آزمائش", file: "Quran_Study_Log_Siparah2_R26_ur.html" },
-      28: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 27, siparah: 2, q: 4, ayat: "۲:۲۲۲–۲۲۸", title: "عائلی زندگی، ایلاء اور طلاق و عدت کے ابتدائی احکام", file: "Quran_Study_Log_Siparah2_R27_ur.html" },
-      29: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 28, siparah: 2, q: 4, ayat: "۲:۲۲۹–۲۳۱", title: "رجعی طلاق، معروف طریقے سے بسانا یا احسان کے ساتھ رخصت کرنا", file: "Quran_Study_Log_Siparah2_R28_ur.html" },
-      30: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 29, siparah: 2, q: 4, ayat: "۲:۲۳۲–۲۳۵", title: "مطلقہ کے نکاح میں رکاوٹ کی ممانعت، رضاعت اور وفات کی عدت", file: "Quran_Study_Log_Siparah2_R29_ur.html" },
-      31: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 30, siparah: 2, q: 4, ayat: "۲:۲۳۶–۲۴۲", title: "غیر مدخولہ کا مہر و متعہ اور نمازِ وسطیٰ کی خصوصی حفاظت", file: "Quran_Study_Log_Siparah2_R30_ur.html" },
-      32: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 31, siparah: 2, q: 4, ayat: "۲:۲۴۳–۲۴۸", title: "قرضِ حسنہ، طالوت کی بادشاہت اور تابوتِ سکینہ", file: "Quran_Study_Log_Siparah2_R31_ur.html" },
-      33: { surah: 2, surahName: "سورۃ البقرہ", sRuku: 32, siparah: 2, q: 4, ayat: "۲:۲۴۹–۲۵۲", title: "نہرِ طالوت کی آزمائش اور حضرت داؤدؑ کے ہاتھوں جالوت کا قتل", file: "Quran_Study_Log_Siparah2_R32_ur.html" }
-    };
-
-    const SIPARAHS = [
+    const siparah2Quarters = [
       {
-        num: 1,
-        arabic: "الٓمّٓ",
-        title: "سپارہ ۱ — الٓمّٓ",
-        summaryFile: "Quran_Study_Log_Siparah1_Summary_ur.html",
-        quarters: [
-          { q: 1, label: "پہلا ربع (ربع اول)", range: "۱:۱ – ۲:۲۹ (رکوع ۱ تا ۴)", rukus: [1, 2, 3, 4], file: "Quran_Study_Log_Siparah1_Q1_ur.html" },
-          { q: 2, label: "دوسرا ربع (ربع ثانی)", range: "۲:۳۰ – ۲:۶۱ (رکوع ۵ تا ۸)", rukus: [5, 6, 7, 8], file: "Quran_Study_Log_Siparah1_Q2_ur.html" },
-          { q: 3, label: "تیسرا ربع (ربع ثالث)", range: "۲:۶۲ – ۲:۹۶ (رکوع ۹ تا ۱۲)", rukus: [9, 10, 11, 12], file: "Quran_Study_Log_Siparah1_Q3_ur.html" },
-          { q: 4, label: "چوتھا ربع (ربع رابع)", range: "۲:۹۷ – ۲:۱۴۱ (رکوع ۱۳ تا ۱۷)", rukus: [13, 14, 15, 16, 17], file: "Quran_Study_Log_Siparah1_Q4_ur.html" }
-        ]
+        q: 1,
+        label: "پہلا ربع (ربع اول) — رکوع ۱۷ تا ۲۱ (آیات ۲:۱۴۲–۱۷۶)",
+        rukus: [17, 18, 19, 20, 21],
+        summaryFile: "Quran_Study_Log_Siparah2_Q1_ur.html",
+        open: false
       },
       {
-        num: 2,
-        arabic: "سَيَقُولُ",
-        title: "سپارہ ۲ — سَيَقُولُ",
-        summaryFile: "Quran_Study_Log_Siparah2_Summary_ur.html",
-        quarters: [
-          { q: 1, label: "پہلا ربع (ربع اول)", range: "۲:۱۴۲ – ۲:۱۷۶ (رکوع ۱۷ تا ۲۱)", rukus: [18, 19, 20, 21, 22], file: "Quran_Study_Log_Siparah2_Q1_ur.html" },
-          { q: 2, label: "دوسرا ربع (ربع ثانی)", range: "۲:۱۷۷ – ۲:۱۹۶ (رکوع ۲۲ تا ۲۴)", rukus: [23, 24, 25], file: "Quran_Study_Log_Siparah2_Q2_ur.html" },
-          { q: 3, label: "تیسرا ربع (ربع ثالث)", range: "۲:۱۹۷ – ۲:۲۲۱ (رکوع ۲۵ تا ۲۶)", rukus: [26, 27], file: "Quran_Study_Log_Siparah2_Q3_ur.html" },
-          { q: 4, label: "چوتھا ربع (ربع رابع)", range: "۲:۲۲۲ – ۲:۲۵۲ (رکوع ۲۷ تا ۳۲)", rukus: [28, 29, 30, 31, 32, 33], file: "Quran_Study_Log_Siparah2_Q4_ur.html" }
-        ]
+        q: 2,
+        label: "دوسرا ربع (ربع ثانی) — رکوع ۲۲ تا ۲۵ (آیات ۲:۱۷۷–۲۱۰)",
+        rukus: [22, 23, 24, 25],
+        summaryFile: "Quran_Study_Log_Siparah2_Q2_ur.html",
+        open: true
+      },
+      {
+        q: 3,
+        label: "تیسرا ربع (ربع ثالث) — رکوع ۲۶ تا ۲۹ (آیات ۲:۲۱۱–۲۳۲)",
+        rukus: [26, 27, 28, 29],
+        summaryFile: "Quran_Study_Log_Siparah2_Q3_ur.html",
+        open: false
+      },
+      {
+        q: 4,
+        label: "چوتھا ربع (ربع رابع) — رکوع ۳۰ تا ۳۳ (آیات ۲:۲۳۳–۲۵۲)",
+        rukus: [30, 31, 32, 33],
+        summaryFile: "Quran_Study_Log_Siparah2_Q4_ur.html",
+        open: false
       }
     ];
 
-    function toUrduDigits(num) {
-      const map = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-      return String(num).replace(/\d/g, d => map[d]);
-    }
-
-    function isRukuUnlocked(mushafIndex) {
-      if (mushafIndex === 1) return true;
-      const info = RUKU_DETAILS[mushafIndex];
-      return info ? info.sRuku <= MAX_RUKU : false;
-    }
-
-    function getRukuFile(mushafIndex) {
-      const info = RUKU_DETAILS[mushafIndex];
-      if (info && info.file) return info.file;
-      return `Quran_Study_Log_Siparah${info.siparah}_R${info.sRuku}_ur.html`;
-    }
-
-    function renderRukuItem(mushafIndex) {
-      const info = RUKU_DETAILS[mushafIndex];
-      const unlocked = isRukuUnlocked(mushafIndex);
-      const file = getRukuFile(mushafIndex);
-      const rukuLabel = info.surah === 1
-        ? `سورۃ الفاتحہ — رکوع ۱ (${info.ayat})`
-        : `${info.surahName} — رکوع ${toUrduDigits(info.sRuku)} (${info.ayat})`;
-
-      return `
-        <li class="ruku-item ${unlocked ? 'unlocked' : 'locked'}">
-          <a class="ruku-link" href="${file}">
-            <div class="ruku-main">
-              <span class="ruku-heading">${rukuLabel}</span>
-              <span class="ruku-desc">${info.title}</span>
-            </div>
-            <span class="status-badge ${unlocked ? 'status-done' : 'status-upcoming'}">
-              ${unlocked ? 'مکمل ✓' : 'زیرِ مطالعہ'}
-            </span>
-          </a>
-        </li>
-      `;
-    }
-
     function renderSiparahView() {
       const container = document.getElementById("siparahView");
-      container.innerHTML = SIPARAHS.map(sp => {
-        const summaryDone = COMPLETED_SUMMARIES.has(sp.num);
-        const isCurrentSiparah = sp.num === 2;
+      let html = "";
 
-        const quartersHtml = sp.quarters.map(qt => {
-          const qKey = `${sp.num}-${qt.q}`;
-          const qDone = COMPLETED_QUARTERS.has(qKey);
-          const isOpen = (sp.num === 2 && qt.q === 2) ? "open" : "";
-          const rukusHtml = qt.rukus.map(renderRukuItem).join("");
+      // Siparah 1
+      html += `
+        <details class="siparah-card" data-search="سپارہ 1 الفاتحہ البقرہ">
+          <summary>
+            <span>سپارہ ۱ — الم • سورۃ الفاتحہ و سورۃ البقرہ (۱:۱ – ۲:۱۴۱)</span>
+            <span class="status-pill status-done">مکمل ✓</span>
+          </summary>
+          <div class="siparah-body">
+            <div class="quarter-links">
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q1_ur.html">
+                <span>سپارہ ۱، پہلا ربع (ربع اول) — سورۃ الفاتحہ و سورۃ البقرہ آیات ۱ تا ۳۹</span>
+                <span class="status-pill status-done">مکمل ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q2_ur.html">
+                <span>سپارہ ۱، دوسرا ربع (ربع ثانی) — سورۃ البقرہ آیات ۴۰ تا ۷۴</span>
+                <span class="status-pill status-done">مکمل ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q3_ur.html">
+                <span>سپارہ ۱، تیسرا ربع (ربع ثالث) — سورۃ البقرہ آیات ۷۵ تا ۱۰۵</span>
+                <span class="status-pill status-done">مکمل ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q4_ur.html">
+                <span>سپارہ ۱، چوتھا ربع (ربع رابع) — سورۃ البقرہ آیات ۱۰۶ تا ۱۴۱</span>
+                <span class="status-pill status-done">مکمل ✓</span>
+              </a>
+              <a class="quarter-summary-link" href="Quran_Study_Log_Siparah1_Summary_ur.html">مکمل خلاصہ سپارہ ۱ دیکھیں &larr;</a>
+            </div>
+          </div>
+        </details>
+      `;
 
-          return `
-            <details class="quarter-card" ${isOpen}>
-              <summary>
-                <span>${qt.label} — <small style="color:#635224;font-weight:400;">${qt.range}</small></span>
-                <div class="quarter-actions" onclick="event.stopPropagation()">
-                  <a href="${qt.file}" class="quarter-link ${qDone ? '' : 'locked'}">
-                    ${qDone ? 'ربع کا جامع خلاصہ ✓' : 'ربع نامکمل'}
-                  </a>
-                </div>
-              </summary>
-              <ul class="ruku-list">${rukusHtml}</ul>
-            </details>
-          `;
-        }).join("");
+      // Siparah 2
+      html += `
+        <details class="siparah-card" open data-search="سپارہ 2 سیقول البقرہ رکوع 17 18 19 20 21 22 23 24">
+          <summary>
+            <span>سپارہ ۲ — سَيَقُولُ • سورۃ البقرہ (۲:۱۴۲ – ۲:۲۵۲)</span>
+            <span class="status-pill status-done">جاری (رکوع ${toUrduDigits(maxRuku)} تک مکمل)</span>
+          </summary>
+          <div class="siparah-body">
+      `;
 
-        return `
-          <details class="siparah-card" ${isCurrentSiparah ? 'open' : ''}>
+      siparah2Quarters.forEach(qObj => {
+        const qKey = `2-${qObj.q}`;
+        const qDone = completedQuarters.has(qKey);
+        html += `
+          <details class="quarter-card" ${qObj.open ? "open" : ""}>
             <summary>
-              <span class="siparah-title">${sp.title} <span class="arabic-name">(${sp.arabic})</span></span>
-              <div class="siparah-meta" onclick="event.stopPropagation()">
-                <a href="${sp.summaryFile}" class="summary-pill ${summaryDone ? 'unlocked' : 'locked'}">
-                  ${summaryDone ? 'مکمل سپارہ خلاصہ ✓' : 'سپارہ خلاصہ (زیرِ تکمیل)'}
-                </a>
-              </div>
+              <span>${qObj.label}</span>
+              <span class="status-pill ${qDone ? "status-done" : "status-pending"}">${qDone ? "ربع مکمل ✓" : "جاری ہے"}</span>
             </summary>
-            <div class="quarters-wrapper">${quartersHtml}</div>
+            <div class="quarter-links">
+        `;
+
+        qObj.rukus.forEach(rNum => {
+          const isDone = rNum <= maxRuku;
+          const info = rukuTitles[rNum] || { title: `سورۃ البقرہ — رکوع ${toUrduDigits(rNum)}` };
+          const href = `Quran_Study_Log_Siparah2_R${rNum}_ur.html`;
+          html += `
+            <a class="ruku-item ${isDone ? "completed" : "upcoming"}" href="${href}" data-search="${info.title} رکوع ${rNum} ${toUrduDigits(rNum)}">
+              <span>${info.title}</span>
+              <span class="status-pill ${isDone ? "status-done" : "status-pending"}">${isDone ? "مکمل ✓" : "زیرِ مطالعہ"}</span>
+            </a>
+          `;
+        });
+
+        const lastRukuUr = toUrduDigits(qObj.rukus[qObj.rukus.length - 1]);
+        html += `
+              <a class="quarter-summary-link ${qDone ? "" : "upcoming"}" href="${qObj.summaryFile}">
+                ${qDone ? `سپارہ ۲، ربع ${toUrduDigits(qObj.q)} کا جامع خلاصہ دیکھیں &larr;` : `ربع ${toUrduDigits(qObj.q)} کا خلاصہ (رکوع ${lastRukuUr} کی تکمیل پر کھلے گا)`}
+              </a>
+            </div>
           </details>
         `;
-      }).join("");
+      });
+
+      html += `</div></details>`;
+
+      for (let s = 3; s <= 30; s++) {
+        html += `
+          <details class="siparah-card" data-search="سپارہ ${s} ${toUrduDigits(s)}">
+            <summary>
+              <span>سپارہ ${toUrduDigits(s)}</span>
+              <span class="status-pill status-pending">زیرِ مطالعہ</span>
+            </summary>
+            <div class="siparah-body">
+              <p style="color: var(--text-muted); margin: 0;">سپارہ ${toUrduDigits(s)} کے مطالعے کے اسباق آپ کے رکوع وار سفر کے ساتھ خودکار طور پر روشن ہوتے جائیں گے۔</p>
+            </div>
+          </details>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderSurahView() {
       const container = document.getElementById("surahView");
-      const surahs = [
-        { num: 1, name: "سورۃ الفاتحہ", arabic: "سُورَةُ الْفَاتِحَةِ", indices: [1] },
-        { num: 2, name: "سورۃ البقرہ (رکوع ۱ تا ۳۲)", arabic: "سُورَةُ الْبَقَرَةِ", indices: Object.keys(RUKU_DETAILS).map(Number).filter(i => i >= 2) }
-      ];
-
-      container.innerHTML = surahs.map(sr => `
-        <details class="siparah-card" open>
-          <summary>
-            <span class="siparah-title">${toUrduDigits(sr.num)}. ${sr.name} <span class="arabic-name">(${sr.arabic})</span></span>
-          </summary>
-          <div class="quarters-wrapper">
-            <ul class="ruku-list">${sr.indices.map(renderRukuItem).join("")}</ul>
+      let html = `<div class="surah-grid">`;
+      html += `
+        <div class="surah-box" data-search="سورت 1 الفاتحہ">
+          <h3 style="margin-top:0; color:var(--emerald-deep);">۱۔ سورۃ الفاتحہ (۱ رکوع)</h3>
+          <p style="font-size:1.05rem; color:var(--text-muted);">سپارہ ۱، پہلے ربع میں شامل</p>
+          <a class="quarter-summary-link" href="Quran_Study_Log_Siparah1_Q1_ur.html">مطالعہ کھولیں &larr;</a>
+        </div>
+        <div class="surah-box" data-search="سورت 2 البقرہ">
+          <h3 style="margin-top:0; color:var(--emerald-deep);">۲۔ سورۃ البقرہ (۴۰ رکوع)</h3>
+          <p style="font-size:1.05rem; color:var(--text-muted);">رکوع ${toUrduDigits(maxRuku)} (آیات ۱ تا ۱۹۶) تک مکمل</p>
+          <a class="quarter-summary-link" href="Quran_Study_Log_Siparah2_R${maxRuku}_ur.html">تازہ ترین رکوع (${toUrduDigits(maxRuku)}) کھولیں &larr;</a>
+        </div>
+      `;
+      for (let num = 3; num <= 114; num++) {
+        html += `
+          <div class="surah-box upcoming" data-search="سورت ${num} ${toUrduDigits(num)}">
+            <h3 style="margin-top:0; color:var(--emerald-deep);">${toUrduDigits(num)}۔ سورت نمبر ${toUrduDigits(num)}</h3>
+            <p style="font-size:1rem; color:var(--text-muted); margin-bottom:0;">زیرِ مطالعہ</p>
           </div>
-        </details>
-      `).join("");
+        `;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
     }
 
-    function switchView(mode) {
-      const sView = document.getElementById("siparahView");
-      const srView = document.getElementById("surahView");
-      const btnS = document.getElementById("btnSiparahView");
-      const btnSr = document.getElementById("btnSurahView");
-
-      if (mode === "siparah") {
-        sView.classList.remove("hidden");
-        srView.classList.add("hidden");
-        btnS.classList.add("active");
-        btnSr.classList.remove("active");
+    function switchView(view) {
+      const siparahView = document.getElementById("siparahView");
+      const surahView = document.getElementById("surahView");
+      const btnSiparah = document.getElementById("btnSiparahView");
+      const btnSurah = document.getElementById("btnSurahView");
+      if (view === "siparah") {
+        siparahView.classList.remove("hidden");
+        surahView.classList.add("hidden");
+        btnSiparah.classList.add("active");
+        btnSurah.classList.remove("active");
       } else {
-        srView.classList.remove("hidden");
-        sView.classList.add("hidden");
-        btnSr.classList.add("active");
-        btnS.classList.remove("active");
+        siparahView.classList.add("hidden");
+        surahView.classList.remove("hidden");
+        btnSurah.classList.add("active");
+        btnSiparah.classList.remove("active");
       }
     }
 
-    document.getElementById("latestBadge").textContent = `تازہ ترین: سپارہ ۲ رکوع ${toUrduDigits(MAX_RUKU)}`;
-    document.getElementById("progressStats").textContent = `مکمل شدہ رکوع: ${toUrduDigits(MAX_RUKU)} • مکمل شدہ ربع: ${toUrduDigits(COMPLETED_QUARTERS.size)}`;
+    function filterArchive() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      document.querySelectorAll("[data-search]").forEach(el => {
+        const text = (el.getAttribute("data-search") + " " + el.textContent).toLowerCase();
+        el.classList.toggle("hidden", q !== "" && !text.includes(q));
+      });
+    }
+
+    document.getElementById("latestBadge").textContent = `تازہ ترین: سپارہ ۲ رکوع ${toUrduDigits(maxRuku)}`;
+    document.getElementById("latestLink").href = `Quran_Study_Log_Siparah2_R${maxRuku}_ur.html`;
+    document.getElementById("latestLink").innerHTML = `رکوع ${toUrduDigits(maxRuku)} کھولیں &larr;`;
 
     renderSiparahView();
     renderSurahView();

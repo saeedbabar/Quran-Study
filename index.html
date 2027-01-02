@@ -3,170 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Index — Personal Quran & Sunnah Study Archive</title>
+  <title>Quran &amp; Sunnah Study Archive — Master Index</title>
   <link rel="stylesheet" href="quran-study.css" />
+  <script src="study-progress.js"></script>
   <style>
-    .archive-controls {
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-card: #FFFDF9;
+      --emerald-deep: #143D30;
+      --emerald-mid: #1B4D3E;
+      --gold-accent: #C59B27;
+      --gold-soft: #F4D078;
+      --text-main: #1E2421;
+      --text-muted: #5A6560;
+      --border-subtle: rgba(197, 155, 39, 0.35);
+    }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+    .archive-header {
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
+      color: #FFFFFF;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid var(--gold-accent);
+      text-align: center;
+    }
+    .archive-header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+      color: var(--gold-soft);
+    }
+    .archive-header p {
+      margin: 0 auto 1.1rem;
+      max-width: 760px;
+      color: #E6EFEA;
+      font-size: 1.02rem;
+    }
+    .header-controls {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
       gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge-latest {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold-soft);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover {
+      background: var(--gold-accent);
+      color: var(--emerald-deep);
+      font-weight: bold;
+    }
+    .lang-pill {
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+      font-size: 1.05rem;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+    .toolbar {
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #fdfbf7;
-      border: 1px solid #d4c4a8;
-      border-radius: 10px;
-      padding: 0.9rem 1.2rem;
-      margin-bottom: 1.4rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
     }
-    .view-tabs {
+    .tab-group {
       display: flex;
       gap: 0.5rem;
-      flex-wrap: wrap;
     }
     .tab-btn {
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      border: 1px solid #1b4d3e;
-      background: #ffffff;
-      color: #1b4d3e;
-      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid var(--emerald-mid);
+      background: transparent;
+      color: var(--emerald-deep);
+      font-weight: bold;
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: #1b4d3e;
-      color: #ffffff;
+    .tab-btn.active {
+      background: var(--emerald-deep);
+      color: var(--gold-soft);
     }
-    .stats-bar {
-      font-size: 0.92rem;
-      color: #4a3f2f;
-      font-weight: 600;
+    .search-input {
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #C8C2B6;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
-    .siparah-card, .surah-card {
-      background: #ffffff;
-      border: 1px solid #d8c9ae;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 6px rgba(27, 77, 62, 0.06);
+    .siparah-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 14px rgba(20, 61, 48, 0.05);
       overflow: hidden;
     }
-    .siparah-summary, .surah-summary {
-      padding: 1rem 1.25rem;
-      background: linear-gradient(90deg, #f7f2e7 0%, #ffffff 100%);
+    .siparah-card > summary {
+      list-style: none;
       cursor: pointer;
+      padding: 1.1rem 1.4rem;
+      background: linear-gradient(90deg, #F7F1E3 0%, #FFFDF9 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      color: #1b4d3e;
-      list-style: none;
-      border-bottom: 1px solid #ebe0cc;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-weight: bold;
+      color: var(--emerald-deep);
+      font-size: 1.12rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .siparah-summary::-webkit-details-marker, .surah-summary::-webkit-details-marker {
-      display: none;
-    }
-    .siparah-body, .surah-body {
-      padding: 1rem 1.25rem;
+    .siparah-body {
+      padding: 1.1rem 1.4rem;
     }
     .quarter-card {
-      border: 1px solid #e3d6be;
-      border-radius: 8px;
+      border: 1px solid rgba(20, 61, 48, 0.16);
+      border-radius: 10px;
       margin-bottom: 0.85rem;
-      background: #fcfaf5;
+      background: #FFFFFF;
     }
-    .quarter-summary {
-      padding: 0.75rem 1rem;
+    .quarter-card > summary {
       cursor: pointer;
-      font-weight: 600;
-      color: #2b4c3f;
+      padding: 0.75rem 1rem;
+      font-weight: bold;
+      color: var(--emerald-mid);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      list-style: none;
-    }
-    .quarter-summary::-webkit-details-marker {
-      display: none;
-    }
-    .quarter-body {
-      padding: 0.75rem 1rem 1rem;
-      border-top: 1px solid #ebe0cc;
-    }
-    .milestone-row {
-      display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.85rem;
-      align-items: center;
+      gap: 0.5rem;
+      background: #FAF8F2;
+      border-radius: 10px;
     }
-    .ruku-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    .quarter-links {
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
       gap: 0.55rem;
     }
     .ruku-item {
-      border: 1px solid #dfd3bc;
-      border-radius: 7px;
-      padding: 0.6rem 0.85rem;
-      background: #ffffff;
-      transition: all 0.2s ease;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #E5DFD2;
+      text-decoration: none;
+      color: var(--text-main);
+      background: #FFFDF9;
+      transition: all 0.18s ease;
     }
     .ruku-item.completed {
-      border-left: 4px solid #1b4d3e;
-      background: #f5faf7;
+      border-left: 4px solid var(--emerald-mid);
     }
-    .ruku-item.completed a {
-      color: #1b4d3e;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .ruku-item.completed a:hover {
-      text-decoration: underline;
+    .ruku-item.completed:hover {
+      background: #F2ECE0;
+      border-color: var(--gold-accent);
+      transform: translateX(3px);
     }
     .ruku-item.upcoming {
       opacity: 0.52;
-      background: #f6f4ef;
       pointer-events: none;
+      background: #F5F3EE;
     }
-    .badge {
-      font-size: 0.76rem;
-      padding: 0.2rem 0.55rem;
+    .status-pill {
+      font-size: 0.82rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: bold;
       white-space: nowrap;
     }
-    .badge-done {
-      background: #d8efe5;
-      color: #134636;
+    .status-done {
+      background: #E3F1EC;
+      color: var(--emerald-deep);
     }
-    .badge-upcoming {
-      background: #e7e2d8;
-      color: #6c6355;
+    .status-pending {
+      background: #ECE9E2;
+      color: var(--text-muted);
     }
-    .pill-link {
+    .quarter-summary-link {
       display: inline-block;
-      padding: 0.35rem 0.8rem;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.95rem;
+      background: var(--emerald-deep);
+      color: var(--gold-soft);
       border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
       text-decoration: none;
-      background: #1b4d3e;
-      color: #ffffff !important;
+      font-size: 0.9rem;
+      font-weight: bold;
+      align-self: flex-start;
     }
-    .pill-link.gold {
-      background: #b88924;
-      color: #ffffff !important;
-    }
-    .pill-link.disabled {
-      opacity: 0.48;
+    .quarter-summary-link.upcoming {
+      opacity: 0.5;
       pointer-events: none;
-      background: #8e877a;
+    }
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .surah-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .surah-box.upcoming {
+      opacity: 0.55;
     }
     .hidden {
       display: none !important;
@@ -174,358 +256,252 @@
   </style>
 </head>
 <body>
-  <header class="study-header">
-    <div class="header-top">
-      <span class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-      <a href="index-ur.html" class="lang-toggle" lang="ur" dir="rtl">اردو</a>
+  <header class="archive-header">
+    <h1>Quran &amp; Sunnah Study Archive</h1>
+    <p>Personal Ruku-by-Ruku &amp; Quarter-Siparah (Rub') Reflections following the Irfan-ul-Quran Division</p>
+    <div class="header-controls">
+      <span class="badge-latest" id="latestBadge">Latest: Siparah 2 Ruku 24</span>
+      <a href="Quran_Study_Log_Siparah2_R24.html" class="nav-pill" id="latestLink">Open Ruku 24 &rarr;</a>
+      <a href="Quran_Study_Log_Siparah1_Summary.html" class="nav-pill">Siparah 1 Summary</a>
+      <a href="index-ur.html" class="lang-pill" lang="ur">اردو</a>
     </div>
-    <h1>Personal Quran &amp; Sunnah Study Archive</h1>
-    <p class="subtitle">Organized by Quarter-Siparah (Rub') Milestones (Irfan-ul-Quran Division) &amp; Surah Index</p>
-    <nav class="header-nav">
-      <a href="index.html" class="active">Master Index</a>
-      <a href="Quran_Study_Log_Siparah1_Complete.html">Siparah 1 Summary</a>
-      <a id="latest-ruku-nav" href="Quran_Study_Log_Siparah2_R22.html">Latest: Siparah 2 Ruku 22</a>
-    </nav>
   </header>
 
   <main class="container">
-    <div class="archive-controls">
-      <div class="view-tabs">
-        <button id="btn-siparah-view" class="tab-btn active" onclick="switchView('siparah')">Siparah &amp; Quarter View (30)</button>
-        <button id="btn-surah-view" class="tab-btn" onclick="switchView('surah')">Surah Index View (114)</button>
+    <div class="toolbar">
+      <div class="tab-group">
+        <button class="tab-btn active" id="btnSiparahView" onclick="switchView('siparah')">By Siparah &amp; Quarter (1–30)</button>
+        <button class="tab-btn" id="btnSurahView" onclick="switchView('surah')">By Surah (1–114)</button>
       </div>
-      <div id="progress-summary" class="stats-bar">Loading progress...</div>
+      <input type="text" id="searchBox" class="search-input" placeholder="Search Ruku, Surah, or topic..." oninput="filterArchive()" />
     </div>
 
-    <section id="siparah-view"></section>
-    <section id="surah-view" class="hidden"></section>
+    <section id="siparahView"></section>
+    <section id="surahView" class="hidden"></section>
   </main>
 
-  <footer class="study-footer">
-    <p>Personal Quran &amp; Sunnah Study Archive • Bilingual Digital Edition (English &amp; Urdu)</p>
-  </footer>
-
-  <script src="study-progress.js"></script>
   <script>
-    const PROGRESS = window.QURAN_STUDY_PROGRESS || {
-      maxCompletedRuku: 22,
-      completedQuarters: ["1-1", "1-2", "1-3", "1-4", "2-1"],
-      completedSummaries: [1]
+    const progressData = window.STUDY_PROGRESS || {};
+    const maxRuku = Math.max(24, Number(progressData.maxCompletedRuku || 24));
+    const completedQuarters = new Set(progressData.completedQuarters || ["1-1", "1-2", "1-3", "1-4", "2-1"]);
+    const completedSiparahs = new Set(progressData.completedSiparahs || [1]);
+
+    const rukuTitles = {
+      17: { surah: 2, title: "Al-Baqarah — Ruku 17: Changing of the Qiblah & Emergence of the Balanced Ummah (2:142–147)" },
+      18: { surah: 2, title: "Al-Baqarah — Ruku 18: Steadfastness on the Qiblah, Remembrance & Gratitude (2:148–152)" },
+      19: { surah: 2, title: "Al-Baqarah — Ruku 19: Patience & Prayer in Trials, Safa & Marwah, and Pure Tawhid (2:153–163)" },
+      20: { surah: 2, title: "Al-Baqarah — Ruku 20: Eight Cosmic Signs, Supreme Love of Allah & Disowning on Judgment Day (2:164–167)" },
+      21: { surah: 2, title: "Al-Baqarah — Ruku 21: Halal & Tayyib Sustenance, Satan's Footsteps & Rejecting Blind Taqlid (2:168–176)" },
+      22: { surah: 2, title: "Al-Baqarah — Ruku 22: Ayat al-Birr (True Righteousness), Law of Qisas & Equitable Wasiyyah (2:177–182)" },
+      23: { surah: 2, title: "Al-Baqarah — Ruku 23: Ordinances of Ramadan Fasting, Revelation of the Quran, Du'a & Lawful Wealth (2:183–188)" },
+      24: { surah: 2, title: "Al-Baqarah — Ruku 24: Wisdom of Crescent Moons, Defensive Jihad Without Transgression & Hajj/Umrah (2:189–196)" },
+      25: { surah: 2, title: "Al-Baqarah — Ruku 25: Conduct During Hajj, Sincere Supplication & Warnings Against Hypocrisy (2:197–210)" }
     };
 
-    const COMPLETED_QUARTERS = new Set(PROGRESS.completedQuarters || []);
-    const COMPLETED_SUMMARIES = new Set(PROGRESS.completedSummaries || []);
-
-    const RUKU_DETAILS = {
-      1:  { surah: 1, sRuku: 1, title: "Surah Al-Fatihah — The Opening Prayer (1:1–7)" },
-      2:  { surah: 2, sRuku: 1, title: "Al-Baqarah — Ruku 1: Three Categories of Mankind (2:1–7)" },
-      3:  { surah: 2, sRuku: 2, title: "Al-Baqarah — Ruku 2: Anatomy of Hypocrisy (2:8–20)" },
-      4:  { surah: 2, sRuku: 3, title: "Al-Baqarah — Ruku 3: Call to Tawhid & Challenge of the Quran (2:21–29)" },
-      5:  { surah: 2, sRuku: 4, title: "Al-Baqarah — Ruku 4: Creation of Adam (AS) & Khilafah (2:30–39)" },
-      6:  { surah: 2, sRuku: 5, title: "Al-Baqarah — Ruku 5: Covenant with Bani Isra'il (2:40–46)" },
-      7:  { surah: 2, sRuku: 6, title: "Al-Baqarah — Ruku 6: Deliverance from Pharaoh & the Calf (2:47–59)" },
-      8:  { surah: 2, sRuku: 7, title: "Al-Baqarah — Ruku 7: Twelve Springs & Ingraitude in Wilderness (2:60–61)" },
-      9:  { surah: 2, sRuku: 8, title: "Al-Baqarah — Ruku 8: Universal Salvation & Sabbath Transgression (2:62–71)" },
-      10: { surah: 2, sRuku: 9, title: "Al-Baqarah — Ruku 9: The Sacrificial Cow & Hardened Hearts (2:72–82)" },
-      11: { surah: 2, sRuku: 10, title: "Al-Baqarah — Ruku 10: Selective Obedience & Breaking Covenants (2:83–86)" },
-      12: { surah: 2, sRuku: 11, title: "Al-Baqarah — Ruku 11: Rejection of Prophets & Enmity to Jibril (2:87–96)" },
-      13: { surah: 2, sRuku: 12, title: "Al-Baqarah — Ruku 12: Magic of Harut & Marut & Sulayman (AS) (2:97–103)" },
-      14: { surah: 2, sRuku: 13, title: "Al-Baqarah — Ruku 13: Abrogation (Naskh) & Envy of People of Book (2:104–112)" },
-      15: { surah: 2, sRuku: 14, title: "Al-Baqarah — Ruku 14: Preventing Mosques & Universal Sovereignty (2:113–121)" },
-      16: { surah: 2, sRuku: 15, title: "Al-Baqarah — Ruku 15: Trials of Ibrahim (AS) & Building the Ka'bah (2:122–129)" },
-      17: { surah: 2, sRuku: 16, title: "Al-Baqarah — Ruku 16: Religion of Ibrahim (AS) & Legacy of Ya'qub (2:130–141)" },
-      18: { surah: 2, sRuku: 17, title: "Al-Baqarah — Ruku 17: Change of Qiblah & Ummatan Wasatan (2:142–147)" },
-      19: { surah: 2, sRuku: 18, title: "Al-Baqarah — Ruku 18: Steadfastness on Qiblah, Dhikr & Shukr (2:148–152)" },
-      20: { surah: 2, sRuku: 19, title: "Al-Baqarah — Ruku 19: Sabr, Salah, Safa & Marwah & Pure Tawhid (2:153–163)" },
-      21: { surah: 2, sRuku: 20, title: "Al-Baqarah — Ruku 20: Cosmic Signs, Supreme Love & Disowning (2:164–167)" },
-      22: { surah: 2, sRuku: 21, title: "Al-Baqarah — Ruku 21: Halal & Tayyib, Shaitan's Footsteps & Taqlid (2:168–176)" },
-      23: { surah: 2, sRuku: 22, title: "Al-Baqarah — Ruku 22: Ayat al-Birr, Qisas & Wasiyyah Laws (2:177–182)" }
-    };
-
-    const SIPARAH_DATA = [
+    const siparah2Quarters = [
       {
-        siparah: 1, name: "Siparah 1 — Alif Lam Mim (الم)",
-        quarters: [
-          { q: 1, label: "Quarter 1 (Rub' 1 • 1:1 – 2:25)", rukus: [1, 2, 3, 4] },
-          { q: 2, label: "Quarter 2 (Rub' 2 • 2:26 – 2:59)", rukus: [5, 6, 7] },
-          { q: 3, label: "Quarter 3 (Rub' 3 • 2:60 – 2:103)", rukus: [8, 9, 10, 11, 12, 13] },
-          { q: 4, label: "Quarter 4 (Rub' 4 • 2:104 – 2:141)", rukus: [14, 15, 16, 17] }
-        ]
+        q: 1,
+        label: "Quarter 1 (Rub' 1) — Rukus 17–21 (Ayat 2:142–176)",
+        rukus: [17, 18, 19, 20, 21],
+        summaryFile: "Quran_Study_Log_Siparah2_Q1.html",
+        open: false
       },
       {
-        siparah: 2, name: "Siparah 2 — Sayaqul (سَيَقُولُ)",
-        quarters: [
-          { q: 1, label: "Quarter 1 (Rub' 1 • 2:142 – 2:176)", rukus: [18, 19, 20, 21, 22] },
-          { q: 2, label: "Quarter 2 (Rub' 2 • 2:177 – 2:202)", rukus: [23, 24, 25, 26] },
-          { q: 3, label: "Quarter 3 (Rub' 3 • 2:203 – 2:232)", rukus: [27, 28, 29, 30] },
-          { q: 4, label: "Quarter 4 (Rub' 4 • 2:233 – 2:252)", rukus: [31, 32, 33, 34] }
-        ]
+        q: 2,
+        label: "Quarter 2 (Rub' 2) — Rukus 22–25 (Ayat 2:177–210)",
+        rukus: [22, 23, 24, 25],
+        summaryFile: "Quran_Study_Log_Siparah2_Q2.html",
+        open: true
+      },
+      {
+        q: 3,
+        label: "Quarter 3 (Rub' 3) — Rukus 26–29 (Ayat 2:211–232)",
+        rukus: [26, 27, 28, 29],
+        summaryFile: "Quran_Study_Log_Siparah2_Q3.html",
+        open: false
+      },
+      {
+        q: 4,
+        label: "Quarter 4 (Rub' 4) — Rukus 30–33 (Ayat 2:233–252)",
+        rukus: [30, 31, 32, 33],
+        summaryFile: "Quran_Study_Log_Siparah2_Q4.html",
+        open: false
       }
     ];
-
-    // Populate remaining Siparahs 3 to 30 cleanly
-    const SIPARAH_NAMES = [
-      "", "", "",
-      "Siparah 3 — Tilka ar-Rusul (تِلْكَ الرُّسُلُ)",
-      "Siparah 4 — Lan Tanaloo (لَنْ تَنَالُوا)",
-      "Siparah 5 — Wal-Muhsanat (وَالْمُحْصَنَاتُ)",
-      "Siparah 6 — La Yuhibbullah (لَا يُحِبُّ اللَّهُ)",
-      "Siparah 7 — Wa Idha Sami'u (وَإِذَا سَمِعُوا)",
-      "Siparah 8 — Wa Law Annana (وَلَوْ أَنَّنَا)",
-      "Siparah 9 — Qalal-Mala'u (قَالَ الْمَلَأُ)",
-      "Siparah 10 — Wa'lamu (وَاعْلَمُوا)",
-      "Siparah 11 — Ya'tadhiruna (يَعْتَذِرُونَ)",
-      "Siparah 12 — Wa Ma Min Dabbah (وَمَا مِنْ دَابَّةٍ)",
-      "Siparah 13 — Wa Ma Ubarri'u (وَمَا أُبَرِّئُ)",
-      "Siparah 14 — Rubama (رُبَمَا)",
-      "Siparah 15 — Subhanalladhi (سُبْحَانَ الَّذِي)",
-      "Siparah 16 — Qala Alam (قَالَ أَلَمْ)",
-      "Siparah 17 — Iqtaraba (اقْتَرَبَ)",
-      "Siparah 18 — Qad Aflaha (قَدْ أَفْلَحَ)",
-      "Siparah 19 — Wa Qalalladhina (وَقَالَ الَّذِينَ)",
-      "Siparah 20 — A'man Khalaqa (أَمَّنْ خَلَقَ)",
-      "Siparah 21 — Utlu Ma Uhiya (اتْلُ مَا أُوحِيَ)",
-      "Siparah 22 — Wa Man Yaqnut (وَمَنْ يَقْنُتْ)",
-      "Siparah 23 — Wa Ma Liya (وَمَا لِيَ)",
-      "Siparah 24 — Faman Azlamu (فَمَنْ أَظْلَمُ)",
-      "Siparah 25 — Ilayhi Yuraddu (إِلَيْهِ يُرَدُّ)",
-      "Siparah 26 — Ha Mim (حم)",
-      "Siparah 27 — Qala Fama Khatbukum (قَالَ فَمَا خَطْبُكُمْ)",
-      "Siparah 28 — Qad Sami'allah (قَدْ سَمِعَ اللَّهُ)",
-      "Siparah 29 — Tabarakalladhi (تَبَارَكَ الَّذِي)",
-      "Siparah 30 — Amma Yatasa'alun (عَمَّ يَتَسَاءَلُونَ)"
-    ];
-
-    let rCursor = 35;
-    for (let s = 3; s <= 30; s++) {
-      const qs = [];
-      for (let q = 1; q <= 4; q++) {
-        const count = s === 30 && q === 4 ? 12 : 4;
-        const arr = [];
-        for (let i = 0; i < count && rCursor <= 558; i++) {
-          arr.push(rCursor++);
-        }
-        qs.push({ q, label: `Quarter ${q} (Rub' ${q})`, rukus: arr });
-      }
-      SIPARAH_DATA.push({ siparah: s, name: SIPARAH_NAMES[s], quarters: qs });
-    }
-
-    const SURAH_LIST = [
-      { num: 1, name: "Al-Fatihah (The Opening)", startMushaf: 1, rukus: 1 },
-      { num: 2, name: "Al-Baqarah (The Cow)", startMushaf: 2, rukus: 40 },
-      { num: 3, name: "Ali 'Imran (Family of Imran)", startMushaf: 42, rukus: 20 },
-      { num: 4, name: "An-Nisa' (The Women)", startMushaf: 62, rukus: 24 },
-      { num: 5, name: "Al-Ma'idah (The Table Spread)", startMushaf: 86, rukus: 16 },
-      { num: 6, name: "Al-An'am (The Cattle)", startMushaf: 102, rukus: 20 },
-      { num: 7, name: "Al-A'raf (The Heights)", startMushaf: 122, rukus: 24 },
-      { num: 8, name: "Al-Anfal (The Spoils of War)", startMushaf: 146, rukus: 10 },
-      { num: 9, name: "At-Tawbah (The Repentance)", startMushaf: 156, rukus: 16 },
-      { num: 10, name: "Yunus (Jonah)", startMushaf: 172, rukus: 11 }
-    ];
-
-    function getRukuMeta(mushafRuku) {
-      if (RUKU_DETAILS[mushafRuku]) return RUKU_DETAILS[mushafRuku];
-      if (mushafRuku <= 41) {
-        const sr = mushafRuku - 1;
-        return { surah: 2, sRuku: sr, title: `Al-Baqarah — Ruku ${sr} (Surah 2 • Ruku ${sr})` };
-      }
-      return { surah: 3, sRuku: mushafRuku - 41, title: `Mushaf Ruku ${mushafRuku}` };
-    }
-
-    function getSiparahForRuku(mushafRuku) {
-      for (const s of SIPARAH_DATA) {
-        for (const q of s.quarters) {
-          if (q.rukus.includes(mushafRuku)) return s.siparah;
-        }
-      }
-      return 2;
-    }
-
-    // Standard consistent filename structure: Quran_Study_Log_Siparah{Siparah}_R{Ruku}.html
-    function getRukuFilename(mushafRuku) {
-      if (mushafRuku === 1) return "Quran_Study_Log_Siparah1_R1.html";
-      const meta = getRukuMeta(mushafRuku);
-      const siparah = getSiparahForRuku(mushafRuku);
-      return `Quran_Study_Log_Siparah${siparah}_R${meta.sRuku}.html`;
-    }
-
-    function isRukuCompleted(mushafRuku) {
-      if (mushafRuku === 1) return PROGRESS.maxCompletedRuku >= 1;
-      const meta = getRukuMeta(mushafRuku);
-      if (meta.surah === 2) {
-        return meta.sRuku <= PROGRESS.maxCompletedRuku;
-      }
-      return mushafRuku <= PROGRESS.maxCompletedRuku + 1;
-    }
 
     function renderSiparahView() {
-      const container = document.getElementById("siparah-view");
-      container.innerHTML = "";
+      const container = document.getElementById("siparahView");
+      let html = "";
 
-      SIPARAH_DATA.forEach(s => {
-        const details = document.createElement("details");
-        details.className = "siparah-card";
-        if (s.siparah === 2) details.open = true;
+      // Siparah 1 Card
+      html += `
+        <details class="siparah-card" data-search="siparah 1 al-fatihah al-baqarah">
+          <summary>
+            <span>Siparah 1 — Alif Lam Meem (الم) • Al-Fatihah &amp; Al-Baqarah (1:1 – 2:141)</span>
+            <span class="status-pill status-done">Completed ✓</span>
+          </summary>
+          <div class="siparah-body">
+            <div class="quarter-links">
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q1.html">
+                <span>Siparah 1, Quarter 1 (Rub' 1) — Al-Fatihah &amp; Al-Baqarah Ayat 1–39</span>
+                <span class="status-pill status-done">Completed ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q2.html">
+                <span>Siparah 1, Quarter 2 (Rub' 2) — Al-Baqarah Ayat 40–74</span>
+                <span class="status-pill status-done">Completed ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q3.html">
+                <span>Siparah 1, Quarter 3 (Rub' 3) — Al-Baqarah Ayat 75–105</span>
+                <span class="status-pill status-done">Completed ✓</span>
+              </a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah2_Q4.html" style="display:none"></a>
+              <a class="ruku-item completed" href="Quran_Study_Log_Siparah1_Q4.html">
+                <span>Siparah 1, Quarter 4 (Rub' 4) — Al-Baqarah Ayat 106–141</span>
+                <span class="status-pill status-done">Completed ✓</span>
+              </a>
+              <a class="quarter-summary-link" href="Quran_Study_Log_Siparah1_Summary.html">Open Complete Siparah 1 Summary &rarr;</a>
+            </div>
+          </div>
+        </details>
+      `;
 
-        const hasCompletedInSiparah = s.quarters.some(q => q.rukus.some(r => isRukuCompleted(r)));
-        const sumDone = COMPLETED_SUMMARIES.has(s.siparah);
+      // Siparah 2 Card (Open by default)
+      html += `
+        <details class="siparah-card" open data-search="siparah 2 sayaqool al-baqarah ruku 17 18 19 20 21 22 23 24">
+          <summary>
+            <span>Siparah 2 — Sayaqool (سَيَقُولُ) • Surah Al-Baqarah (2:142 – 2:252)</span>
+            <span class="status-pill status-done">In Progress (Ruku ${maxRuku} Completed)</span>
+          </summary>
+          <div class="siparah-body">
+      `;
 
-        const summary = document.createElement("summary");
-        summary.className = "siparah-summary";
-        summary.innerHTML = `
-          <span>${s.name}</span>
-          <span class="badge ${sumDone ? 'badge-done' : (hasCompletedInSiparah ? 'badge-done' : 'badge-upcoming')}">
-            ${sumDone ? 'Completed ✓' : (hasCompletedInSiparah ? 'In Progress' : 'Upcoming')}
-          </span>
+      siparah2Quarters.forEach(qObj => {
+        const qKey = `2-${qObj.q}`;
+        const qDone = completedQuarters.has(qKey);
+        html += `
+          <details class="quarter-card" ${qObj.open ? "open" : ""}>
+            <summary>
+              <span>${qObj.label}</span>
+              <span class="status-pill ${qDone ? "status-done" : "status-pending"}">${qDone ? "Quarter Completed ✓" : "In Progress"}</span>
+            </summary>
+            <div class="quarter-links">
         `;
-        details.appendChild(summary);
 
-        const body = document.createElement("div");
-        body.className = "siparah-body";
-
-        const topRow = document.createElement("div");
-        topRow.className = "milestone-row";
-        const sumLink = document.createElement("a");
-        sumLink.href = `Quran_Study_Log_Siparah${s.siparah}_Complete.html`;
-        sumLink.className = `pill-link gold ${sumDone ? '' : 'disabled'}`;
-        sumLink.textContent = sumDone
-          ? `📖 Read Siparah ${s.siparah} Complete Summary`
-          : `📖 Siparah ${s.siparah} Summary (Unlocks after Quarter 4)`;
-        topRow.appendChild(sumLink);
-        body.appendChild(topRow);
-
-        s.quarters.forEach(qObj => {
-          const qKey = `${s.siparah}-${qObj.q}`;
-          const qDone = COMPLETED_QUARTERS.has(qKey);
-          const qHasAny = qObj.rukus.some(r => isRukuCompleted(r));
-
-          const qDetails = document.createElement("details");
-          qDetails.className = "quarter-card";
-          if (s.siparah === 2 && (qObj.q === 1 || qObj.q === 2)) qDetails.open = true;
-
-          const qSummary = document.createElement("summary");
-          qSummary.className = "quarter-summary";
-          qSummary.innerHTML = `
-            <span>${qObj.label}</span>
-            <span class="badge ${qDone ? 'badge-done' : (qHasAny ? 'badge-done' : 'badge-upcoming')}">
-              ${qDone ? 'Quarter Completed ✓' : (qHasAny ? 'Active Quarter' : 'Upcoming')}
-            </span>
+        qObj.rukus.forEach(rNum => {
+          const isDone = rNum <= maxRuku;
+          const info = rukuTitles[rNum] || { surah: 2, title: `Al-Baqarah — Ruku ${rNum} (Surah 2 • Ruku ${rNum})` };
+          const href = `Quran_Study_Log_Siparah2_R${rNum}.html`;
+          html += `
+            <a class="ruku-item ${isDone ? "completed" : "upcoming"}" href="${href}" data-search="${info.title.toLowerCase()} ruku ${rNum}">
+              <span>${info.title}</span>
+              <span class="status-pill ${isDone ? "status-done" : "status-pending"}">${isDone ? "Completed ✓" : "Upcoming"}</span>
+            </a>
           `;
-          qDetails.appendChild(qSummary);
-
-          const qBody = document.createElement("div");
-          qBody.className = "quarter-body";
-
-          const qMilestone = document.createElement("div");
-          qMilestone.className = "milestone-row";
-          const qLink = document.createElement("a");
-          qLink.href = `Quran_Study_Log_Siparah${s.siparah}_Q${qObj.q}.html`;
-          qLink.className = `pill-link ${qDone ? '' : 'disabled'}`;
-          qLink.textContent = qDone
-            ? `✨ Quarter ${qObj.q} Synthesis Log`
-            : `✨ Quarter ${qObj.q} Synthesis (Unlocks on Quarter Completion)`;
-          qMilestone.appendChild(qLink);
-          qBody.appendChild(qMilestone);
-
-          const ul = document.createElement("ul");
-          ul.className = "ruku-list";
-
-          qObj.rukus.forEach(mRuku => {
-            const meta = getRukuMeta(mRuku);
-            const done = isRukuCompleted(mRuku);
-            const li = document.createElement("li");
-            li.className = `ruku-item ${done ? 'completed' : 'upcoming'}`;
-            const href = getRukuFilename(mRuku);
-
-            li.innerHTML = done
-              ? `<a href="${href}">${meta.title}</a><span class="badge badge-done">Completed ✓</span>`
-              : `<span>${meta.title}</span><span class="badge badge-upcoming">Upcoming</span>`;
-            ul.appendChild(li);
-          });
-
-          qBody.appendChild(ul);
-          qDetails.appendChild(qBody);
-          body.appendChild(qDetails);
         });
 
-        details.appendChild(body);
-        container.appendChild(details);
+        html += `
+              <a class="quarter-summary-link ${qDone ? "" : "upcoming"}" href="${qObj.summaryFile}">
+                ${qDone ? `Open Siparah 2 Quarter ${qObj.q} Synthesis &rarr;` : `Quarter ${qObj.q} Synthesis (Unlocks after Ruku ${qObj.rukus[qObj.rukus.length - 1]})`}
+              </a>
+            </div>
+          </details>
+        `;
       });
+
+      html += `</div></details>`;
+
+      // Siparah 3 to 30 placeholders
+      for (let s = 3; s <= 30; s++) {
+        html += `
+          <details class="siparah-card" data-search="siparah ${s}">
+            <summary>
+              <span>Siparah ${s}</span>
+              <span class="status-pill status-pending">Upcoming</span>
+            </summary>
+            <div class="siparah-body">
+              <p style="color: var(--text-muted); margin: 0;">Study logs for Siparah ${s} will unlock automatically as your Ruku-by-Ruku journey progresses.</p>
+            </div>
+          </details>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderSurahView() {
-      const container = document.getElementById("surah-view");
-      container.innerHTML = "";
-
-      SURAH_LIST.forEach(surah => {
-        const details = document.createElement("details");
-        details.className = "surah-card";
-        if (surah.num <= 2) details.open = true;
-
-        let completedCount = 0;
-        for (let i = 0; i < surah.rukus; i++) {
-          if (isRukuCompleted(surah.startMushaf + i)) completedCount++;
-        }
-
-        const summary = document.createElement("summary");
-        summary.className = "surah-summary";
-        summary.innerHTML = `
-          <span>Surah ${surah.num}: ${surah.name} (${surah.rukus} Rukus)</span>
-          <span class="badge ${completedCount > 0 ? 'badge-done' : 'badge-upcoming'}">
-            ${completedCount} / ${surah.rukus} Completed
-          </span>
+      const container = document.getElementById("surahView");
+      let html = `<div class="surah-grid">`;
+      html += `
+        <div class="surah-box" data-search="surah 1 al-fatihah">
+          <h3 style="margin-top:0; color:var(--emerald-deep);">1. Surah Al-Fatihah (1 Ruku)</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Covered in Siparah 1, Quarter 1</p>
+          <a class="quarter-summary-link" href="Quran_Study_Log_Siparah1_Q1.html">Open Study Log &rarr;</a>
+        </div>
+        <div class="surah-box" data-search="surah 2 al-baqarah">
+          <h3 style="margin-top:0; color:var(--emerald-deep);">2. Surah Al-Baqarah (40 Rukus)</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Completed through Ruku ${maxRuku} (Ayat 1–196)</p>
+          <a class="quarter-summary-link" href="Quran_Study_Log_Siparah2_R${maxRuku}.html">Open Latest Ruku (${maxRuku}) &rarr;</a>
+        </div>
+      `;
+      const surahNames = [
+        "Aal-E-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf",
+        "Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj",
+        "Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah",
+        "Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura",
+        "Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur",
+        "An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah",
+        "Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn",
+        "Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar",
+        "Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl",
+        "Ad-Duhaa","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur",
+        "Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas",
+        "Al-Falaq","An-Nas"
+      ];
+      surahNames.forEach((name, idx) => {
+        const num = idx + 3;
+        html += `
+          <div class="surah-box upcoming" data-search="surah ${num} ${name.toLowerCase()}">
+            <h3 style="margin-top:0; color:var(--emerald-deep);">${num}. Surah ${name}</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">Upcoming</p>
+          </div>
         `;
-        details.appendChild(summary);
-
-        const body = document.createElement("div");
-        body.className = "surah-body";
-        const ul = document.createElement("ul");
-        ul.className = "ruku-list";
-
-        for (let i = 0; i < surah.rukus; i++) {
-          const mRuku = surah.startMushaf + i;
-          const meta = getRukuMeta(mRuku);
-          const done = isRukuCompleted(mRuku);
-          const li = document.createElement("li");
-          li.className = `ruku-item ${done ? 'completed' : 'upcoming'}`;
-          const href = getRukuFilename(mRuku);
-
-          li.innerHTML = done
-            ? `<a href="${href}">${meta.title}</a><span class="badge badge-done">Completed ✓</span>`
-            : `<span>${meta.title}</span><span class="badge badge-upcoming">Upcoming</span>`;
-          ul.appendChild(li);
-        }
-
-        body.appendChild(ul);
-        details.appendChild(body);
-        container.appendChild(details);
       });
+      html += `</div>`;
+      container.innerHTML = html;
     }
 
     function switchView(view) {
-      document.getElementById("siparah-view").classList.toggle("hidden", view !== "siparah");
-      document.getElementById("surah-view").classList.toggle("hidden", view !== "surah");
-      document.getElementById("btn-siparah-view").classList.toggle("active", view === "siparah");
-      document.getElementById("btn-surah-view").classList.toggle("active", view === "surah");
+      const siparahView = document.getElementById("siparahView");
+      const surahView = document.getElementById("surahView");
+      const btnSiparah = document.getElementById("btnSiparahView");
+      const btnSurah = document.getElementById("btnSurahView");
+      if (view === "siparah") {
+        siparahView.classList.remove("hidden");
+        surahView.classList.add("hidden");
+        btnSiparah.classList.add("active");
+        btnSurah.classList.remove("active");
+      } else {
+        siparahView.classList.add("hidden");
+        surahView.classList.remove("hidden");
+        btnSurah.classList.add("active");
+        btnSiparah.classList.remove("active");
+      }
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const latestR = PROGRESS.maxCompletedRuku || 22;
-      const latestSiparah = latestR <= 16 ? 1 : 2;
-      const latestNav = document.getElementById("latest-ruku-nav");
-      if (latestNav) {
-        latestNav.href = `Quran_Study_Log_Siparah${latestSiparah}_R${latestR}.html`;
-        latestNav.textContent = `Latest: Siparah ${latestSiparah} Ruku ${latestR}`;
-      }
+    function filterArchive() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      document.querySelectorAll("[data-search]").forEach(el => {
+        const text = (el.getAttribute("data-search") + " " + el.textContent).toLowerCase();
+        el.classList.toggle("hidden", q !== "" && !text.includes(q));
+      });
+    }
 
-      const summaryEl = document.getElementById("progress-summary");
-      if (summaryEl) {
-        summaryEl.textContent = `Al-Baqarah Ruku ${latestR} Completed • ${COMPLETED_QUARTERS.size} Quarters Synthesized`;
-      }
+    document.getElementById("latestBadge").textContent = `Latest: Siparah 2 Ruku ${maxRuku}`;
+    document.getElementById("latestLink").href = `Quran_Study_Log_Siparah2_R${maxRuku}.html`;
+    document.getElementById("latestLink").innerHTML = `Open Ruku ${maxRuku} &rarr;`;
 
-      renderSiparahView();
-      renderSurahView();
-    });
+    renderSiparahView();
+    renderSurahView();
   </script>
 </body>
 </html>
